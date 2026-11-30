@@ -10,6 +10,7 @@
   "customer",
   "customer_name",
   "language",
+  "currency",
   "column_break_basic",
   "company",
   "transaction_date",
@@ -260,9 +261,17 @@
    "fieldtype": "Table",
    "label": "Appendices",
    "options": "Sales Proposal Appendix"
+  },
+  {
+   "description": "From the first linked quotation, else from the customer.",
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency",
+   "read_only": 1
   }
  ],
- "modified": "2026-11-20 18:00:00.000000",
+ "modified": "2026-11-30 09:00:00.000000",
  "modified_by": "Administrator",
  "module": "bNovate",
  "name": "Sales Proposal",

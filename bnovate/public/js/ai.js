@@ -53,7 +53,7 @@ bnovate.ai.generate_variants = function (doc) {
     return bnovate.ai.call('generate_variants', { doc }, __('Describing the variants...'));
 }
 
-// Cost simulation of a quotation (initial investment and running costs, as quoted): {html, unclassified: [...]}.
+// Cost simulation of a quotation (summary and operating expenses, as quoted): {html, unclassified: [...]}.
 // strict: false to get {empty: 1} for a quotation without expense categories, instead of an error.
 bnovate.ai.generate_cost_simulation = function (quotation, language, strict = true) {
     return bnovate.ai.call('generate_cost_simulation', { quotation, language, strict: strict ? 1 : 0 }, __('Calculating the cost simulation...'));

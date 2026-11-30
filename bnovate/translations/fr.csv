@@ -642,8 +642,9 @@ apps/bnovate/bnovate/bnovate/custom/item.json,Customer Expense Category,Catégor
 apps/bnovate/bnovate/bnovate/custom/item.json,Used for cost estimations,Utilisé pour les estimations de coûts
 apps/bnovate/bnovate/bnovate/custom/quotation_item.json,For cost estimates in Sales Proposals,Pour les estimations de coûts des dossiers commerciaux
 apps/bnovate/bnovate/bnovate/custom/item.json,Ignore,Ignorer
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.py,Initial purchase,Achat initial
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.py,Running costs,Coûts d'exploitation
+apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.py,Amount,Montant
+apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.py,Initial purchase according to {0},Achat initial selon {0}
+apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.py,OPEX simulation based on forecasted needs,Simulation des OPEX selon les besoins prévus
 apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.py,Total,Total
 apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.py,"Amounts are as quoted, before taxes.","Montants tels que devisés, hors taxes."
 apps/bnovate/bnovate/bnovate/doctype/sales_proposal_quotation/sales_proposal_quotation.json,Calculate,Calculer
@@ -657,6 +658,7 @@ apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.js,Lines with
 apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.js,"These lines are not in the table, they have no Customer Expense Category:","Ces lignes ne figurent pas dans le tableau, elles n'ont pas de catégorie de dépense du client :"
 apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.js,No cost simulation was written for {0}: none of its lines has a Customer Expense Category.,Aucune simulation des coûts n'a été écrite pour {0} : aucune de ses lignes n'a de catégorie de dépense du client.
 apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.json,"Writes the title and the two paragraphs of each variant, fills in its products, and calculates its cost simulation.","Rédige le titre et les deux paragraphes de chaque variante, remplit ses produits et calcule sa simulation des coûts."
+apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.json,"From the first linked quotation, else from the customer.","Celle du premier devis lié, sinon celle du client."
 apps/bnovate/bnovate/bnovate/print_format/quotation (database only),Payment Conditions,Conditions de paiement
 apps/bnovate/bnovate/bnovate/print_format/quotation (database only),Terms & Conditions,Conditions
 apps/bnovate/bnovate/bnovate/print_format/sales_proposal/sales_proposal.json,Solution highlights,Points forts de la solution

@@ -26,7 +26,7 @@ from frappe import _
 from frappe.utils import cint, fmt_money
 from frappe.utils.html_utils import sanitize_html
 
-from bnovate.bnovate.doctype.sales_proposal.sales_proposal import COST_COLUMNS, get_cost_column_titles, get_cost_groups, get_key_products, render_cost_table
+from bnovate.bnovate.doctype.sales_proposal.sales_proposal import get_cost_groups, get_cost_tables, get_cost_titles, get_key_products, render_cost_table
 
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 TIMEOUT = 90  # seconds
@@ -83,18 +83,16 @@ order, with the same `quotation`. `title`, `products` and `benefits` are plain t
 
 COST_SIMULATION_OUTPUT_FORMAT = """\
 # Input and output format
-The user message is a JSON object with `language` (language of the text), `currency`, `column_titles` (the names of the two
-columns of the table, `initial` and `running`), `rows` and `totals`. Each row describes the lines of one
-section of a quotation that have the same expense category: {"group_id": number, "group": title of the section (may be
-absent), "customer_expense_category": "CAPEX", "OPEX, at purchase" or "OPEX, later", "item_names": [...], "total":
-amount}. Rows that have the same `group_id` belong to the same line of the table. `totals` are the totals of the two columns
-(`initial` and `running`), already formatted with the currency: quote them as they are.
+The user message is a JSON object with `language` (language of the text), `currency`, `quotation` (the number of the quotation)
+and `tables`: the tables of the cost simulation, each one {"id": "summary" or "opex", "title", "total", "lines": [...]}.
+Each line is a section of the quotation: {"group_id": number, "group": title of the section (may be absent), "item_names": [...],
+"total": amount}. `total` of a table is already formatted with the currency: quote it as it is.
 
 Answer with a single JSON object of the form
-{"descriptions": [{"group_id": 1, "description": "..."}], "explanation": "..."}
-and nothing else: no markdown, no code fences, no comments. Give one description for each `group_id` of the input. The
-descriptions and the explanation are plain text: no HTML, no markdown. The table itself and all its amounts are made by our
-code from the input: you do not write them.
+{"descriptions": {"summary": [{"group_id": 1, "description": "..."}], "opex": [{"group_id": 1, "description": "..."}]}, "explanation": "..."}
+and nothing else: no markdown, no code fences, no comments. Give one description for each line of each table of the input, under the
+`id` of the table, with the `group_id` of the line. The descriptions and the explanation are plain text: no HTML, no markdown. The
+tables themselves and all their amounts are made by our code from the input: you do not write them.
 """
 
 
@@ -492,11 +490,11 @@ def generate_variants(doc):
 
 @frappe.whitelist()
 def generate_cost_simulation(quotation, language=None, strict=1):
-    """ Cost simulation of a quotation: a table that shows, for each section of the quotation, the initial purchase and
-    the running costs as quoted, with the explanation written by the AI.
+    """ Cost simulation of a quotation: the summary of the quotation (the initial purchase of each section) and the simulation of the
+    operating expenses, as quoted, with the explanation written by the AI.
 
-    The sums are calculated by get_cost_groups() and the table is built by render_cost_table(): the AI writes the description of
-    each line and an explanation, and never makes or restates an amount of the table.
+    The sums are calculated by get_cost_groups() and the tables are built by render_cost_table(): the AI writes the description of
+    each line and an explanation, and never makes or restates an amount of the tables.
 
     Return {"html": the simulation, "unclassified": [lines that have an amount but no expense category, left out of the table]}.
     A quotation without any expense category is an error, unless strict is off (when several quotations are done at once): the
@@ -512,31 +510,28 @@ def generate_cost_simulation(quotation, language=None, strict=1):
 
     settings = get_settings()
 
-    totals = dict.fromkeys(COST_COLUMNS, 0.0)
-    for row in groups["rows"]:
-        for column, categories in COST_COLUMNS.items():
-            if row["customer_expense_category"] in categories:
-                totals[column] += row["total"]
-    titles = get_cost_column_titles(language)
+    tables = {table: data for table, data in get_cost_tables(groups["rows"]).items() if data["lines"]}
+    titles = get_cost_titles(groups["quotation"], language)
 
     payload = _compact(dict(
-        language=language, currency=groups["currency"], column_titles=titles,
-        rows=[dict(row) for row in groups["rows"]],
-        totals={category: fmt_money(total, currency=groups["currency"]) for category, total in totals.items()},
+        language=language, currency=groups["currency"], quotation=groups["quotation"],
+        tables=[dict(id=table, title=titles[table]["title"],
+                     total=fmt_money(data["total"], currency=groups["currency"]), lines=data["lines"])
+                for table, data in tables.items()],
     ))
     answer = generate_json(settings.cost_simulation_system_instructions, COST_SIMULATION_OUTPUT_FORMAT, payload)
 
-    wanted = {row["group_id"] for row in groups["rows"]}
-    descriptions = {}
-    if isinstance(answer, dict) and isinstance(answer.get("descriptions"), list):
-        for d in answer["descriptions"]:
+    descriptions = {}  # {table: {group_id: text}}
+    answered = answer.get("descriptions") if isinstance(answer, dict) and isinstance(answer.get("descriptions"), dict) else {}
+    for table, entries in answered.items():
+        for d in entries if isinstance(entries, list) else []:
             if isinstance(d, dict) and isinstance(d.get("description"), str) and d["description"].strip():
                 try:
-                    descriptions[int(d.get("group_id"))] = d["description"].strip()
+                    descriptions.setdefault(table, {})[int(d.get("group_id"))] = d["description"].strip()
                 except (TypeError, ValueError):
                     pass
-    if not wanted <= set(descriptions):
-        # The table does not depend on it: a line without description from the model is described by its section and items.
+    if any(not {line["group_id"] for line in data["lines"]} <= set(descriptions.get(table, {})) for table, data in tables.items()):
+        # The tables do not depend on it: a line without description from the model is described by its section and items.
         frappe.log_error(json.dumps(answer, ensure_ascii=False, indent=1), "Gemini cost simulation: descriptions are missing")
 
     explanation = answer.get("explanation") if isinstance(answer, dict) and isinstance(answer.get("explanation"), str) else ""

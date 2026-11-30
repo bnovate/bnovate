@@ -39,6 +39,7 @@ class SalesProposal(Document):
 
         self.validate_quotations()
         self.validate_appendices()
+        self.currency = get_currency(self.customer, self.company, [row.quotation for row in self.quotations])
 
     def validate_appendices(self):
         for row in self.appendices:
@@ -58,9 +59,10 @@ class SalesProposal(Document):
 
 
 EXPENSE_CATEGORIES = ("CAPEX", "OPEX, at purchase", "OPEX, later")  # The category "Ignore" is left out.
-# The two columns of the cost table and the categories that appear in each: CAPEX only in the first one, "OPEX, at purchase" (a licence or
-# a service that is paid when the customer buys, and again later) in both, "OPEX, later" only in the second.
-COST_COLUMNS = {"initial": ("CAPEX", "OPEX, at purchase"), "running": ("OPEX, at purchase", "OPEX, later")}
+# The two tables of the cost simulation and the categories that appear in each. "summary": what the customer pays to get started: CAPEX, and
+# the licences and services that are paid at purchase ("OPEX, at purchase"). "opex": what operating costs, based on forecasted needs: those
+# licences and services again (they come back regularly), then "OPEX, later". So "OPEX, at purchase" is in both tables.
+COST_TABLES = {"summary": ("CAPEX", "OPEX, at purchase"), "opex": ("OPEX, at purchase", "OPEX, later")}
 
 
 def _group_lines(lines):
@@ -104,7 +106,7 @@ def get_cost_groups(quotation):
     after the other items, in their own sections: their price is indicative, they have no net amount, so it is the quantity times
     the rate that counts, like the other lines.
 
-    Return {"currency": "CHF",
+    Return {"quotation": "QTN-00001", "currency": "CHF",
             "rows": [{"group_id": 1, "group": "A) Purchase...", "customer_expense_category": "OPEX, at purchase", "item_names": [...], "total": 73000.0}, ...],
             "unclassified": [{"group": ..., "item_names": [...], "total": ...}]}
     The rows are in the order of the quotation, then of EXPENSE_CATEGORIES in a section. Lines of category "Ignore" are left out. Lines
@@ -124,7 +126,8 @@ def get_cost_groups(quotation):
     """, quotation, as_dict=True)
 
     rows, unclassified = _group_lines(lines)
-    return {"currency": frappe.db.get_value("Quotation", quotation, "currency"), "rows": rows, "unclassified": unclassified}
+    return {"quotation": quotation, "currency": frappe.db.get_value("Quotation", quotation, "currency"), "rows": rows,
+            "unclassified": unclassified}
 
 
 @contextmanager
@@ -137,74 +140,85 @@ def _language(lang):
         frappe.local.lang = previous
 
 
-def get_cost_column_titles(lang=None):
-    """ Titles of the columns of COST_COLUMNS: the customer reads "initial purchase" and "running costs", not CAPEX and OPEX. """
+def get_cost_titles(quotation, lang=None):
+    """ Title and column title of each table of COST_TABLES. The column has the same short title in both. """
     with _language(lang):
-        return {"initial": _("Initial purchase"), "running": _("Running costs")}
+        return {
+            "summary": {"title": _("Initial purchase according to {0}").format(quotation), "column": _("Amount")},
+            "opex": {"title": _("OPEX simulation based on forecasted needs"), "column": _("Amount")},
+        }
+
+
+def get_cost_tables(rows):
+    """ The lines and the total of each table of COST_TABLES, from the rows of get_cost_groups(): {"summary": {"lines": [...], "total": 0.0}, "opex": ...}.
+
+    A line is a section of the quotation (the optional items are sections like the others): {"group_id", "group", "item_names", "total"}.
+    It is in a table if it has rows of one of the categories of the table, and counts only these rows.
+    """
+    tables = {}
+    for table, categories in COST_TABLES.items():
+        lines = {}
+        for row in rows:
+            if row["customer_expense_category"] not in categories:
+                continue
+            line = lines.setdefault(row["group_id"], {"group_id": row["group_id"], "group": row["group"], "item_names": [], "total": 0.0})
+            line["item_names"].extend(name for name in row["item_names"] if name not in line["item_names"])
+            line["total"] = flt(line["total"] + row["total"], 2)
+        tables[table] = {"lines": list(lines.values()), "total": flt(sum(line["total"] for line in lines.values()), 2)}
+    return tables
 
 
 # The heading row is made of <td>, not <th>/<thead>: the Text Editor of the form does not know those and merges the row into one cell.
-# Jinja does not escape by itself: every text is passed through | e.
+# It holds the title of the table. Jinja does not escape by itself: every text is passed through | e.
 COST_TABLE_TEMPLATE = """
 {% macro amount(value) %}{% if value %}{{ money(value) | e }}{% else %}&ndash;{% endif %}{% endmacro %}
 {% if explanation %}<p>{{ explanation | e }}</p>{% endif %}
+{% for table in tables %}
 <table style="width: 100%; border-collapse: collapse;">
     <tbody>
         <tr>
-            <td style="{{ head_style }} text-align: left;"><strong>{{ _("Description") | e }}</strong></td>
-            {% for column in columns %}
-            <td style="{{ head_style }} text-align: right;"><strong>{{ column_titles[column] | e }}</strong></td>
-            {% endfor %}
+            <td style="{{ head_style }} text-align: left;"><strong>{{ table.title | e }}</strong></td>
+            <td style="{{ head_style }} text-align: right;"><strong>{{ table.column | e }}</strong></td>
         </tr>
-        {% for line in lines %}
+        {% for line in table.lines %}
         <tr>
             <td style="{{ cell_style }}">{{ line.description | e }}</td>
-            {% for column in columns %}
-            <td style="{{ cell_style }} text-align: right;">{{ amount(line[column]) }}</td>
-            {% endfor %}
+            <td style="{{ cell_style }} text-align: right;">{{ amount(line.total) }}</td>
         </tr>
         {% endfor %}
         <tr>
             <td style="{{ cell_style }}"><strong>{{ _("Total") | e }}</strong></td>
-            {% for column in columns %}
-            <td style="{{ cell_style }} text-align: right;"><strong>{{ amount(totals[column]) }}</strong></td>
-            {% endfor %}
+            <td style="{{ cell_style }} text-align: right;"><strong>{{ amount(table.total) }}</strong></td>
         </tr>
     </tbody>
 </table>
+{% endfor %}
 <p><em>{{ _("Amounts are as quoted, before taxes.") | e }}</em></p>
 """
 
 
-def _cost_lines(rows, descriptions):
-    """ One line for each section of the rows of get_cost_groups(), with its amount in each column of COST_COLUMNS: ([lines], {column: total}). """
-    by_group, totals = {}, dict.fromkeys(COST_COLUMNS, 0.0)
-    for row in rows:
-        group = by_group.setdefault(row["group_id"], dict.fromkeys(COST_COLUMNS, 0.0))
-        group["description"] = descriptions.get(row["group_id"]) or row["group"] or ", ".join(row["item_names"])
-        for column, categories in COST_COLUMNS.items():
-            if row["customer_expense_category"] in categories:
-                group[column] += row["total"]
-                totals[column] += row["total"]
-    return list(by_group.values()), totals
-
-
 def render_cost_table(cost_groups, descriptions, explanation="", lang=None):
-    """ HTML of the cost simulation: the explanation, then a table with a line for each section of the quotation (the optional items
-    are sections like the others, at the end), and its total.
+    """ HTML of the cost simulation: the explanation, then the summary of the quotation (a line for each section, the optional items are
+    sections like the others, at the end) and the simulation of the operating expenses. Each table has its total. A table that has no line
+    (a quotation without operating expenses) is left out.
 
     The amounts come from the calculation (get_cost_groups), never from the AI, which only writes the descriptions and the
-    explanation. descriptions: {group_id: text}. Texts are plain text. The HTML is made by COST_TABLE_TEMPLATE.
+    explanation. descriptions: {"summary": {group_id: text}, "opex": {group_id: text}}. Texts are plain text. The HTML is made by
+    COST_TABLE_TEMPLATE.
     """
-    lines, totals = _cost_lines(cost_groups["rows"], descriptions)
+    titles = get_cost_titles(cost_groups["quotation"], lang)
+    tables = []
+    for table, data in get_cost_tables(cost_groups["rows"]).items():
+        if not data["lines"]:
+            continue
+        for line in data["lines"]:
+            line["description"] = descriptions.get(table, {}).get(line["group_id"]) or line["group"] or ", ".join(line["item_names"])
+        tables.append(dict(data, **titles[table]))
 
     with _language(lang):
         rendered = frappe.render_template(COST_TABLE_TEMPLATE, {
             "explanation": (explanation or "").strip(),
-            "columns": list(COST_COLUMNS),
-            "column_titles": get_cost_column_titles(),
-            "lines": lines,
-            "totals": totals,
+            "tables": tables,
             "money": lambda value: fmt_money(value, currency=cost_groups["currency"]),
             "cell_style": "padding: 4px 8px; border-bottom: 1px solid #d1d8dd;",
             "head_style": "padding: 4px 8px; border-bottom: 2px solid #333;",
@@ -213,7 +227,8 @@ def render_cost_table(cost_groups, descriptions, explanation="", lang=None):
 
 
 def get_key_products(quotation):
-    """ The key products of a quotation: its items that have a commercial description, once each, in the order of the quotation.
+    """ The key products of a quotation: its items that have a commercial description, once each, in the order of the quotation (the
+    optional items come after the other items, like in the cost simulation).
 
     Return a list of dicts: item_code, item_name (as on the quotation: in the language of the quotation), description (the
     commercial description, in the language of the item master) and image.
@@ -222,8 +237,9 @@ def get_key_products(quotation):
         SELECT qi.item_code, COALESCE(NULLIF(qi.item_name, ''), item.item_name) AS item_name, item.commercial_description, item.image
         FROM `tabQuotation Item` qi
         JOIN `tabItem` item ON item.name = qi.item_code
-        WHERE qi.parent = %s AND qi.parenttype = 'Quotation' AND IFNULL(item.commercial_description, '') != ''
-        ORDER BY qi.idx
+        WHERE qi.parent = %s AND qi.parenttype = 'Quotation' AND qi.parentfield IN ('items', 'optional_items')
+            AND IFNULL(item.commercial_description, '') != ''
+        ORDER BY qi.parentfield = 'optional_items', qi.idx
     """, quotation, as_dict=True)
 
     products, seen = [], set()
@@ -242,6 +258,23 @@ def get_proposals_of_quotation(quotation):
         filters=[["Sales Proposal Quotation", "quotation", "=", quotation]],
         fields=["name"], order_by="modified desc", distinct=True,
     )]
+
+
+@frappe.whitelist()
+def get_currency(customer=None, company=None, quotations=None):
+    """ Currency of a proposal: that of the first of its quotations, else the default currency of the customer, else of the company.
+
+    It is the currency of the invoices that follow, so it picks the bank account (IBAN) that the Letter Head prints in the footer of the PDF.
+    quotations: list of quotation names (or its JSON), in the order of the table.
+    """
+    if isinstance(quotations, str):
+        quotations = json.loads(quotations or "[]")
+    for quotation in quotations or []:
+        currency = quotation and frappe.db.get_value("Quotation", quotation, "currency")
+        if currency:
+            return currency
+    return ((customer and frappe.db.get_value("Customer", customer, "default_currency"))
+            or (company and frappe.db.get_value("Company", company, "default_currency")))
 
 
 @frappe.whitelist()

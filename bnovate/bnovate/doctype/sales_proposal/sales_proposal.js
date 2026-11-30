@@ -82,6 +82,15 @@ frappe.ui.form.on('Sales Proposal', {
 			delete details.language;
 		}
 		await frm.set_value(details);
+		await update_currency(frm);
+	},
+
+	async company(frm) {
+		await update_currency(frm);
+	},
+
+	async quotations_remove(frm) {
+		await update_currency(frm);
 	},
 
 	customer_address(frm) {
@@ -107,6 +116,20 @@ frappe.ui.form.on('Sales Proposal', {
 		}
 	},
 });
+
+// The currency of the proposal picks the bank account (IBAN) in the footer of the PDF: it is the currency of the first quotation, else of the
+// customer. The server works it out again when the proposal is saved.
+async function update_currency(frm) {
+	const resp = await frappe.call({
+		method: 'bnovate.bnovate.doctype.sales_proposal.sales_proposal.get_currency',
+		args: {
+			customer: frm.doc.customer,
+			company: frm.doc.company,
+			quotations: (frm.doc.quotations || []).map(row => row.quotation),
+		},
+	});
+	await frm.set_value('currency', resp.message || null);
+}
 
 function add_download_button(frm) {
 	const url = frappe.urllib.get_full_url('/api/method/bnovate.bnovate.doctype.sales_proposal.sales_proposal_pdf.download_sales_proposal_pdf?'
@@ -295,6 +318,7 @@ frappe.ui.form.on('Sales Proposal Quotation', {
 		frm.doc.__onload.quotation_status = frm.doc.__onload.quotation_status || {};
 		frm.doc.__onload.quotation_status[name] = resp.message;
 		frm.refresh_field('quotations');
+		await update_currency(frm);
 	},
 });
 
