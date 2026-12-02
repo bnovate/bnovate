@@ -644,7 +644,7 @@ apps/bnovate/bnovate/bnovate/custom/quotation_item.json,For cost estimates in Sa
 apps/bnovate/bnovate/bnovate/custom/item.json,Ignore,Ignorer
 apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.py,Amount,Montant
 apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.py,Initial purchase according to {0},Achat initial selon {0}
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.py,OPEX simulation based on forecasted needs,Simulation des OPEX selon les besoins prévus
+apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.py,OPEX simulation based on forecasted needs,Simulation des OPEX
 apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.py,Total,Total
 apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.py,"Amounts are as quoted, before taxes.","Montants tels que devisés, hors taxes."
 apps/bnovate/bnovate/bnovate/doctype/sales_proposal_quotation/sales_proposal_quotation.json,Calculate,Calculer
@@ -662,7 +662,7 @@ apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.json,"From th
 apps/bnovate/bnovate/bnovate/print_format/quotation (database only),Payment Conditions,Conditions de paiement
 apps/bnovate/bnovate/bnovate/print_format/quotation (database only),Terms & Conditions,Conditions
 apps/bnovate/bnovate/bnovate/print_format/quotation (database only),Price indication only,Prix à titre indicatif
-apps/bnovate/bnovate/bnovate/print_format/sales_proposal/sales_proposal.json,Solution highlights,Points forts de la solution
+apps/bnovate/bnovate/bnovate/print_format/sales_proposal/sales_proposal.json,Solution Components,Éléments de la solution
 apps/bnovate/bnovate/bnovate/doctype/bnovate_settings/bnovate_settings.json,Payment Reminder Email Template,Modèle d'e-mail du rappel de paiement
 apps/bnovate/bnovate/bnovate/custom/quotation.json,Price indication items,Articles à titre indicatif
 apps/bnovate/bnovate/bnovate/custom/quotation.json,Rebuild price indication items,Reconstruire les articles à titre indicatif

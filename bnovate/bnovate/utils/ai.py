@@ -54,10 +54,11 @@ COVER_LETTER_OUTPUT_FORMAT = """\
 The user message is a JSON object with the keys `needs_identified`, `solution_proposed` and `benefits_expected` (notes of
 our sales team: what the customer needs, what we propose, and what the customer will gain), `language` (language of the
 letter, may be absent), `customer` (recipient: company, contact, billing address), `sender` (our company and sales
-contact), `attached_quotations` (the quotations that go with the letter, may be absent) and `attached_appendices` (the
-titles of the documents, such as data sheets, that follow the quotations as appendices, may be absent). Keys that have no
-value are left out. A quotation that has a `variant_title` is one of several options (variants) that are described on the
-pages that follow the letter.
+contact), `attached_quotations` (the quotations of the proposal, may be absent), `number_of_options` (the number of
+quotations: 1 means that there is a single solution, more means that the proposal offers several options) and
+`attached_appendices` (the titles of the additional documents, such as data sheets, that follow the quotations, may be absent).
+Keys that have no value are left out. The quotations and the options are on the pages that follow the letter: they are not
+appendices. A quotation can have a `variant_title`: the name of its option, that only means something when there are several.
 
 Answer with a single JSON object of the form {"cover_letter": "..."} and nothing else: no markdown, no code fences, no comments.
 `cover_letter` is the body of the letter as HTML. Use only <p> for paragraphs, <br> for line breaks inside a paragraph,
@@ -389,6 +390,7 @@ def generate_cover_letter(doc):
             "sales_contact_email": doc.sales_contact,
         },
         attached_quotations=attached_quotations,
+        number_of_options=len(attached_quotations),
         attached_appendices=appendices,
     ))
 

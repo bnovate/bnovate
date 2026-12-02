@@ -39,3 +39,12 @@ def get_section_tag(title):
     """ The tag of a section title: "A" for "A) Title", "A. Title", "A - Title" and "A Title". Empty if the title does not start with one. """
     match = SECTION_TAG.match(title or "")
     return (match.group(1) or match.group(2)) if match else ""
+
+
+def split_section_title(title):
+    """ The tag and the text of a section title: ("A", "Title") for "A) Title", "A. Title", "A - Title" and "A Title", ("", "Title") if there is no tag. """
+    title = title or ""
+    match = SECTION_TAG.match(title)
+    if not match:
+        return "", title.strip()
+    return (match.group(1) or match.group(2)), title[match.end():].strip()

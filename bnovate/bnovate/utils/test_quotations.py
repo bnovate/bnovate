@@ -1,7 +1,7 @@
 # (C) 2026, bNovate
 import unittest
 
-from bnovate.bnovate.utils.quotations import get_optional_amount, get_section_tag
+from bnovate.bnovate.utils.quotations import get_optional_amount, get_section_tag, split_section_title
 
 
 class TestQuotations(unittest.TestCase):
@@ -23,3 +23,9 @@ class TestQuotations(unittest.TestCase):
         self.assertEqual(get_optional_amount({"qty": 12, "rate": 2580.2, "price_list_rate": 2716}), 30962.4)
         self.assertEqual(get_optional_amount({"qty": 1, "rate": 18}), 18)
         self.assertEqual(get_optional_amount({}), 0)
+
+    def test_split_section_title(self):
+        for title in ["A) Header", "A)Header", "A. Header", "A - Header", "A Header"]:
+            self.assertEqual(split_section_title(title), ("A", "Header"), title)
+        self.assertEqual(split_section_title("Header"), ("", "Header"))
+        self.assertEqual(split_section_title(None), ("", ""))

@@ -17,7 +17,7 @@ from frappe.utils import cint, flt, formatdate, fmt_money
 from erpnext.accounts.party import set_address_details, set_contact_details
 from erpnext.controllers.queries import get_match_cond
 
-from bnovate.bnovate.utils.quotations import get_optional_amount
+from bnovate.bnovate.utils.quotations import get_optional_amount, split_section_title
 
 
 
@@ -188,7 +188,7 @@ COST_TABLE_TEMPLATE = """
         </tr>
         {% for line in table.lines %}
         <tr>
-            <td style="{{ cell_style }}">{{ line.description | e }}</td>
+            <td style="{{ cell_style }}">{% if line.tag %}<strong>{{ line.tag | e }})</strong> {% endif %}{{ line.description | e }}</td>
             <td style="{{ cell_style }} text-align: right;">{{ amount(line.total) }}</td>
         </tr>
         {% endfor %}
@@ -218,7 +218,10 @@ def render_cost_table(cost_groups, descriptions, explanation="", lang=None):
         if not data["lines"]:
             continue
         for line in data["lines"]:
-            line["description"] = descriptions.get(table, {}).get(line["group_id"]) or line["group"] or ", ".join(line["item_names"])
+            # The tag of the section ("A") comes from the title of the section, to find the section on the quotation. The text is the one of the AI,
+            # or the title of the section (without its tag) if there is none.
+            line["tag"], title = split_section_title(line["group"])
+            line["description"] = descriptions.get(table, {}).get(line["group_id"]) or title or ", ".join(line["item_names"])
         tables.append(dict(data, **titles[table]))
 
     with _language(lang):
