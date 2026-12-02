@@ -17,6 +17,8 @@ from frappe.utils import cint, flt, formatdate, fmt_money
 from erpnext.accounts.party import set_address_details, set_contact_details
 from erpnext.controllers.queries import get_match_cond
 
+from bnovate.bnovate.utils.quotations import get_optional_amount
+
 
 
 class SalesProposal(Document):
@@ -103,8 +105,8 @@ def get_cost_groups(quotation):
 
     A section starts at a line that has a "section header" (the line "A) Purchase of the instrument..."), and goes on until
     the next one. Subtotals are the net amounts of the lines (after discounts, before taxes), as quoted. The optional items come
-    after the other items, in their own sections: their price is indicative, they have no net amount, so it is the quantity times
-    the rate that counts, like the other lines.
+    after the other items, in their own sections: their price is indicative, they have no net amount, so their amount is calculated
+    like in the print format (quantity times the price after discount: see utils/quotations.py).
 
     Return {"quotation": "QTN-00001", "currency": "CHF",
             "rows": [{"group_id": 1, "group": "A) Purchase...", "customer_expense_category": "OPEX, at purchase", "item_names": [...], "total": 73000.0}, ...],
@@ -115,7 +117,7 @@ def get_cost_groups(quotation):
     """
     lines = frappe.db.sql("""
         SELECT qi.parentfield, COALESCE(NULLIF(qi.item_name, ''), item.item_name) AS item_name, qi.section_header,
-            IF(qi.parentfield = 'optional_items', qi.qty * qi.rate, qi.net_amount) AS amount,
+            qi.net_amount, qi.qty, qi.rate, qi.price_list_rate, qi.discount_percentage, qi.discount_amount,
             COALESCE(NULLIF(qi.customer_expense_category, ''), NULLIF(item.customer_expense_category, ''), NULLIF(grp.customer_expense_category, ''), '')
                 AS customer_expense_category
         FROM `tabQuotation Item` qi
@@ -124,6 +126,10 @@ def get_cost_groups(quotation):
         WHERE qi.parent = %s AND qi.parenttype = 'Quotation' AND qi.parentfield IN ('items', 'optional_items')
         ORDER BY qi.parentfield = 'optional_items', qi.idx
     """, quotation, as_dict=True)
+
+    for line in lines:
+        # the optional lines have no net amount: it is calculated, like in the print format
+        line["amount"] = get_optional_amount(line) if line.parentfield == "optional_items" else line.net_amount
 
     rows, unclassified = _group_lines(lines)
     return {"quotation": quotation, "currency": frappe.db.get_value("Quotation", quotation, "currency"), "rows": rows,

@@ -447,7 +447,7 @@ bnovate.utils.set_item_discounts = async function (frm) {
     return;
   }
 
-  frm.doc.items.forEach(item => {
+  [...frm.doc.items, ...(frm.doc.optional_items || [])].forEach(item => {
     if (item.hide_price || item.discount_percentage == 100) {
       return;
     }

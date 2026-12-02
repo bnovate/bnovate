@@ -661,5 +661,8 @@ apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.json,"Writes 
 apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.json,"From the first linked quotation, else from the customer.","Celle du premier devis lié, sinon celle du client."
 apps/bnovate/bnovate/bnovate/print_format/quotation (database only),Payment Conditions,Conditions de paiement
 apps/bnovate/bnovate/bnovate/print_format/quotation (database only),Terms & Conditions,Conditions
+apps/bnovate/bnovate/bnovate/print_format/quotation (database only),Price indication only,Prix à titre indicatif
 apps/bnovate/bnovate/bnovate/print_format/sales_proposal/sales_proposal.json,Solution highlights,Points forts de la solution
 apps/bnovate/bnovate/bnovate/doctype/bnovate_settings/bnovate_settings.json,Payment Reminder Email Template,Modèle d'e-mail du rappel de paiement
+apps/bnovate/bnovate/bnovate/custom/quotation.json,Price indication items,Articles à titre indicatif
+apps/bnovate/bnovate/bnovate/custom/quotation.json,Rebuild price indication items,Reconstruire les articles à titre indicatif

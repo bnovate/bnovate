@@ -659,5 +659,8 @@ apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.json,"Writes 
 apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.json,"From the first linked quotation, else from the customer.","Die des ersten verknüpften Angebots, sonst die des Kunden."
 apps/bnovate/bnovate/bnovate/print_format/quotation (database only),Payment Conditions,Zahlungsbedingungen
 apps/bnovate/bnovate/bnovate/print_format/quotation (database only),Terms & Conditions,Allgemeine Geschäftsbedingungen
+apps/bnovate/bnovate/bnovate/print_format/quotation (database only),Price indication only,Preise nur zur Information
 apps/bnovate/bnovate/bnovate/print_format/sales_proposal/sales_proposal.json,Solution highlights,Highlights der Lösung
 apps/bnovate/bnovate/bnovate/doctype/bnovate_settings/bnovate_settings.json,Payment Reminder Email Template,E-Mail-Vorlage für Zahlungserinnerung
+apps/bnovate/bnovate/bnovate/custom/quotation.json,Price indication items,Artikel nur zur Information
+apps/bnovate/bnovate/bnovate/custom/quotation.json,Rebuild price indication items,Informationsartikel neu aufbauen

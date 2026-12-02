@@ -533,5 +533,7 @@ jenv = {
         "find_serial_nos:bnovate.bnovate.doctype.storage_location.storage_location.find_serial_nos",
         "is_enclosure:bnovate.bnovate.utils.enclosures.is_enclosure",
         "get_print:bnovate.bnovate.utils.get_print_html",
+        "optional_amount:bnovate.bnovate.utils.quotations.get_optional_amount",
+        "section_tag:bnovate.bnovate.utils.quotations.get_section_tag",
     ],
 }
