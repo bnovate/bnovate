@@ -228,7 +228,6 @@ async function write_variants(frm) {
 		if (!row) continue;
 		regenerated.add(variant.quotation);
 		await frappe.model.set_value(row.doctype, row.name, {
-			variant_title: variant.title,
 			variant_intro: variant.intro,
 			variant_benefits: variant.benefits,
 		});

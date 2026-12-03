@@ -29,6 +29,8 @@
   {
    "columns": 3,
    "description": "Name of this option in the proposal, without \"Variant 1:\".",
+   "fetch_from": "quotation.title",
+   "fetch_if_empty": 1,
    "fieldname": "variant_title",
    "fieldtype": "Data",
    "in_list_view": 1,
@@ -99,7 +101,7 @@
   }
  ],
  "istable": 1,
- "modified": "2026-11-20 13:00:00.000000",
+ "modified": "2026-12-03 13:00:00.000000",
  "modified_by": "Administrator",
  "module": "bNovate",
  "name": "Sales Proposal Quotation",

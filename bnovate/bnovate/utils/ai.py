@@ -76,9 +76,9 @@ descriptions of the key products are in English: use them as information, they a
 have no value are left out.
 
 Answer with a single JSON object of the form
-{"variants": [{"quotation": "...", "title": "...", "products": "...", "benefits": "..."}]}
+{"variants": [{"quotation": "...", "products": "...", "benefits": "..."}]}
 and nothing else: no markdown, no code fences, no comments. Give one entry for each variant of the input, in the same
-order, with the same `quotation`. `title`, `products` and `benefits` are plain text: no HTML, no markdown.
+order, with the same `quotation`. `products` and `benefits` are plain text: no HTML, no markdown.
 """
 
 
@@ -406,14 +406,14 @@ def generate_cover_letter(doc):
 @frappe.whitelist()
 def generate_variants(doc):
     """ Describe the variants of a Sales Proposal: one for each linked quotation that has key products. For each:
-    a title, a paragraph on the products, a paragraph on the benefits, written by the model, and the description of each
+    a paragraph on the products, a paragraph on the benefits, written by the model, and the description of each
     key product, which is the commercial description of the item master translated into the language of the proposal.
 
     Args:
         doc (dict): the Sales Proposal, as in the form (it may have unsaved changes). Used: needs_identified,
             solution_proposed, benefits_expected, language, customer_name, and the quotations of the Linked Quotations table.
 
-    Return {"variants": [{"quotation", "title", "intro", "benefits", "items": [{"item_code", "item_name", "description"}]}],
+    Return {"variants": [{"quotation", "intro", "benefits", "items": [{"item_code", "item_name", "description"}]}],
     "skipped": [quotations without key products]}.
     """
     frappe.has_permission("Sales Proposal", "read", throw=True)
@@ -458,13 +458,12 @@ def generate_variants(doc):
     result = []
     for variant in variants:
         a = answered.get(variant["quotation"])
-        if not a or not (text(a.get("title")) and text(a.get("products")) and text(a.get("benefits"))):
+        if not a or not (text(a.get("products")) and text(a.get("benefits"))):
             frappe.log_error(json.dumps(answer, ensure_ascii=False, indent=1), "Gemini variants do not match the expected format")
             frappe.throw(_("Gemini did not return the variants in the expected format. Please try again."))
 
         result.append({
             "quotation": variant["quotation"],
-            "title": text(a["title"]),
             "intro": text(a["products"]),
             "benefits": text(a["benefits"]),
             "items": [

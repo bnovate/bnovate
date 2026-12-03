@@ -655,7 +655,7 @@ apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.js,Please pic
 apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.js,Lines without an expense category,Positionen ohne Ausgabenkategorie
 apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.js,"These lines are not in the table, they have no Customer Expense Category:","Diese Positionen fehlen in der Tabelle, sie haben keine Ausgabenkategorie des Kunden:"
 apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.js,No cost simulation was written for {0}: none of its lines has a Customer Expense Category.,Für {0} wurde keine Kostensimulation erstellt: Keine seiner Positionen hat eine Ausgabenkategorie des Kunden.
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.json,"Writes the title and the two paragraphs of each variant, fills in its products, and calculates its cost simulation.","Schreibt den Titel und die zwei Absätze jeder Variante, füllt ihre Produkte aus und berechnet ihre Kostensimulation."
+apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.json,"Writes the two paragraphs of each variant, fills in its products, and calculates its cost simulation.","Schreibt die zwei Absätze jeder Variante, füllt ihre Produkte aus und berechnet ihre Kostensimulation."
 apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.json,"From the first linked quotation, else from the customer.","Die des ersten verknüpften Angebots, sonst die des Kunden."
 apps/bnovate/bnovate/bnovate/print_format/quotation (database only),Payment Conditions,Zahlungsbedingungen
 apps/bnovate/bnovate/bnovate/print_format/quotation (database only),Terms & Conditions,Allgemeine Geschäftsbedingungen
@@ -664,3 +664,5 @@ apps/bnovate/bnovate/bnovate/print_format/sales_proposal/sales_proposal.json,Sol
 apps/bnovate/bnovate/bnovate/doctype/bnovate_settings/bnovate_settings.json,Payment Reminder Email Template,E-Mail-Vorlage für Zahlungserinnerung
 apps/bnovate/bnovate/bnovate/custom/quotation.json,Price indication items,Artikel nur zur Information
 apps/bnovate/bnovate/bnovate/custom/quotation.json,Rebuild price indication items,Informationsartikel neu aufbauen
+apps/bnovate/bnovate/bnovate/custom/quotation.json,Show Title,Titel anzeigen
+apps/bnovate/bnovate/bnovate/custom/quotation.json,Print the title of the quotation above the items table.,Druckt den Titel des Angebots über der Artikeltabelle.
