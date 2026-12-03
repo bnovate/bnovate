@@ -666,3 +666,7 @@ apps/bnovate/bnovate/bnovate/custom/quotation.json,Price indication items,Artike
 apps/bnovate/bnovate/bnovate/custom/quotation.json,Rebuild price indication items,Informationsartikel neu aufbauen
 apps/bnovate/bnovate/bnovate/custom/quotation.json,Show Title,Titel anzeigen
 apps/bnovate/bnovate/bnovate/custom/quotation.json,Print the title of the quotation above the items table.,Druckt den Titel des Angebots über der Artikeltabelle.
+apps/bnovate/bnovate/bnovate/custom/quotation.json,Template Instructions,Anweisungen zur Vorlage
+apps/bnovate/bnovate/bnovate/custom/quotation.json,Only for templates. How to use the template,Nur für Vorlagen. Wie man die Vorlage verwendet
+apps/bnovate/bnovate/bnovate/custom/quotation.json,Template Purpose,Zweck der Vorlage
+apps/bnovate/bnovate/bnovate/custom/quotation.json,"Only for templates. When to choose this template, in a sentence or two","Nur für Vorlagen. Wann man diese Vorlage wählt, in ein bis zwei Sätzen"
