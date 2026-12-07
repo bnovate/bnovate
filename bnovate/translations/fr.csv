@@ -337,7 +337,7 @@ apps/bnovate/bnovate/public/js/doctype_includes/delivery_note.js,Return Label,É
 apps/bnovate/bnovate/public/js/doctype_includes/delivery_note.js,Return Shipment,Retour de marchandise
 apps/bnovate/bnovate/public/js/doctype_includes/delivery_note.js,Shipping is organized manually on this order,L'expédition est organisée manuellement sur cette commande
 apps/bnovate/bnovate/public/js/doctype_includes/delivery_note.js,This order can be shipped automatically with DHL,Cette commande peut être expédiée automatiquement par DHL.
-apps/bnovate/bnovate/public/js/doctype_includes/quotation.js,Are these translations suitable?<br><p><b>Item Name:</b></p> <p>{0}<p> <p><b>Description:</b><p> <p>{1}</p>,Ces traductions conviennent-elles ? <br><p><b>Nom de l'article:</b></p> <p>{0}<p> <p><b>Description:</b><p> <p>{1}</p>
+apps/bnovate/bnovate/public/js/doctype_includes/sales_order.js,Are these translations suitable?<br><p><b>Item Name:</b></p> <p>{0}<p> <p><b>Description:</b><p> <p>{1}</p>,Ces traductions conviennent-elles ? <br><p><b>Nom de l'article:</b></p> <p>{0}<p> <p><b>Description:</b><p> <p>{1}</p>
 apps/bnovate/bnovate/public/js/doctype_includes/shipment.js,Cancel Pickup,Annuler le ramassage
 apps/bnovate/bnovate/public/js/doctype_includes/shipment.js,Confirm Cancellation,Confirmer l'annulation
 apps/bnovate/bnovate/public/js/doctype_includes/shipment.js,Copy to RR,Copie au RR
@@ -672,3 +672,4 @@ apps/bnovate/bnovate/bnovate/custom/quotation.json,Template Instructions,Instruc
 apps/bnovate/bnovate/bnovate/custom/quotation.json,Only for templates. How to use the template,Uniquement pour les modèles. Comment utiliser le modèle
 apps/bnovate/bnovate/bnovate/custom/quotation.json,Template Purpose,Objectif du modèle
 apps/bnovate/bnovate/bnovate/custom/quotation.json,"Only for templates. When to choose this template, in a sentence or two","Uniquement pour les modèles. Quand choisir ce modèle, en une ou deux phrases"
+apps/bnovate/bnovate/public/js/doctype_includes/quotation.js,Are these translations suitable?<br><p><b>Section Header:</b></p> <p>{0}</p> <p><b>Item Name:</b></p> <p>{1}</p> <p><b>Description:</b></p> <p>{2}</p>,Ces traductions conviennent-elles ? <br><p><b>En-tête de section :</b></p> <p>{0}</p> <p><b>Nom de l'article :</b></p> <p>{1}</p> <p><b>Description :</b></p> <p>{2}</p>

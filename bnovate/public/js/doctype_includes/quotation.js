@@ -106,12 +106,29 @@ frappe.ui.form.on("Quotation", {
     },
 
     async translate_all(frm) {
-        let texts = await frm.doc.items.flatMap(item => [item.item_name, item.description]);
-        let translations = await bnovate.utils.deepl_translate(texts, frm.doc.language);
+        if (!frm.doc.language) {
+            frappe.msgprint(__("Please select a Print Language first."));
+            return;
+        }
 
-        frm.doc.items.forEach((item, i) => {
-            frappe.model.set_value(item.doctype, item.name, "item_name", translations[2 * i]);
-            frappe.model.set_value(item.doctype, item.name, "description", translations[2 * i + 1]);
+        // The texts of all the lines. Leave out the empty ones: an empty string in the request makes the model skip other texts.
+        const lines = [...frm.doc.items, ...(frm.doc.optional_items || [])];
+        const texts = lines.map(line => {
+            const text = {};
+            if (line.section_header) text.section_header = line.section_header;
+            if (line.item_name) text.item_name = line.item_name;
+            if (line.description) text.description = line.description;
+            return text;
+        });
+
+        // The model follows the system instructions and the glossary of bNovate Settings
+        const translations = await bnovate.ai.translate(texts, frm.doc.language);
+
+        lines.forEach((line, i) => {
+            const t = translations[i];
+            if (t.section_header) frappe.model.set_value(line.doctype, line.name, "section_header", t.section_header);
+            if (t.item_name) frappe.model.set_value(line.doctype, line.name, "item_name", t.item_name);
+            if (t.description) frappe.model.set_value(line.doctype, line.name, "description", t.description);
         });
     },
 })
@@ -126,16 +143,26 @@ frappe.ui.form.on('Quotation Item', {
     },
 
     async translate(frm, cdt, cdn) {
-        let item = locals[cdt][cdn];
-        let texts = [item.item_name, item.description];
+        if (!frm.doc.language) {
+            frappe.msgprint(__("Please select a Print Language first."));
+            return;
+        }
 
-        let translations = await bnovate.utils.deepl_translate(texts, frm.doc.language);
+        const line = locals[cdt][cdn];
+        const text = {};
+        if (line.section_header) text.section_header = line.section_header;
+        if (line.item_name) text.item_name = line.item_name;
+        if (line.description) text.description = line.description;
+
+        const t = await bnovate.ai.translate(text, frm.doc.language);
 
         frappe.confirm(
-            __('Are these translations suitable?<br><p><b>Item Name:</b></p> <p>{0}<p> <p><b>Description:</b><p> <p>{1}</p>', [translations[0], translations[1]]),
+            __('Are these translations suitable?<br><p><b>Section Header:</b></p> <p>{0}</p> <p><b>Item Name:</b></p> <p>{1}</p> <p><b>Description:</b></p> <p>{2}</p>',
+                [t.section_header || "", t.item_name || "", t.description || ""]),
             function () {
-                frappe.model.set_value(cdt, cdn, "item_name", translations[0]);
-                frappe.model.set_value(cdt, cdn, "description", translations[1]);
+                if (t.section_header) frappe.model.set_value(cdt, cdn, "section_header", t.section_header);
+                if (t.item_name) frappe.model.set_value(cdt, cdn, "item_name", t.item_name);
+                if (t.description) frappe.model.set_value(cdt, cdn, "description", t.description);
             },
             function () {
                 // Do nothing on cancel

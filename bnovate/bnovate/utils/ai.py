@@ -176,13 +176,14 @@ def _error_message(response):
     return "{0}: {1}".format(response.status_code, message or response.reason)
 
 
-def call_model(system_instruction, content, json_output=True):
+def call_model(system_instruction, content, json_output=True, temperature=None):
     """ Send one request to the model, return the text of its answer.
 
     Args:
         system_instruction (str): standing instructions, sent before the content
         content (str): the content to work on
         json_output (bool): ask for a JSON answer
+        temperature (float, optional): randomness of the answer. 0 for the same answer every time. Default: the model's own.
     """
     settings = get_settings()
 
@@ -190,8 +191,11 @@ def call_model(system_instruction, content, json_output=True):
         "system_instruction": {"parts": [{"text": system_instruction}]},
         "contents": [{"role": "user", "parts": [{"text": content}]}],
     }
+    body["generationConfig"] = {}
     if json_output:
-        body["generationConfig"] = {"responseMimeType": "application/json"}
+        body["generationConfig"]["responseMimeType"] = "application/json"
+    if temperature is not None:
+        body["generationConfig"]["temperature"] = temperature
 
     models = [settings.model] + ([settings.fallback_model] if settings.fallback_model else [])
     for index, model in enumerate(models):
@@ -231,13 +235,13 @@ def call_model(system_instruction, content, json_output=True):
     return text
 
 
-def generate_json(system_instruction, output_format, payload):
+def generate_json(system_instruction, output_format, payload, temperature=None):
     """ Send the payload (anything JSON serializable) with the system instruction and the description of the output
-    format. Return the JSON value the model answered with.
+    format. Return the JSON value the model answered with. See call_model() for the temperature.
     """
     glossary = (frappe.db.get_single_value("bNovate Settings", "ai_glossary") or "").strip()
     system_instruction = "\n\n".join(s for s in (system_instruction, glossary, output_format) if s)
-    text = call_model(system_instruction, json.dumps(payload, ensure_ascii=False), json_output=True)
+    text = call_model(system_instruction, json.dumps(payload, ensure_ascii=False), json_output=True, temperature=temperature)
 
     # JSON mode should return bare JSON, but be forgiving if the model wrapped it in a code fence anyway.
     text = re.sub(r"^\s*```(?:json)?\s*|\s*```\s*$", "", text)
@@ -289,6 +293,7 @@ def translate(texts, target_lang, source_lang="en"):
         settings.translation_system_instructions,
         TRANSLATE_OUTPUT_FORMAT,
         {"source_language": source_lang, "target_language": target_lang, "content": texts},
+        temperature=0,  # a translation should not vary from one call to the next
     )
 
     if not isinstance(answer, dict) or "content" not in answer or not _same_structure(texts, answer["content"]):

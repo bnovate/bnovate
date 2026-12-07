@@ -334,7 +334,7 @@ apps/bnovate/bnovate/public/js/doctype_includes/delivery_note.js,Return Label,R�
 apps/bnovate/bnovate/public/js/doctype_includes/delivery_note.js,Return Shipment,Rücksendung
 apps/bnovate/bnovate/public/js/doctype_includes/delivery_note.js,Shipping is organized manually on this order,Der Versand wird bei dieser Bestellung manuell organisiert
 apps/bnovate/bnovate/public/js/doctype_includes/delivery_note.js,This order can be shipped automatically with DHL,Diese Bestellung kann automatisch mit DHL verschickt werden
-apps/bnovate/bnovate/public/js/doctype_includes/quotation.js,Are these translations suitable?<br><p><b>Item Name:</b></p> <p>{0}<p> <p><b>Description:</b><p> <p>{1}</p>,Sind diese Übersetzungen geeignet?<br><p><b>Einzelteilname:</b></p> <p>{0}<p> <p><b>Beschreibung:</b><p> <p>{1}</p>
+apps/bnovate/bnovate/public/js/doctype_includes/sales_order.js,Are these translations suitable?<br><p><b>Item Name:</b></p> <p>{0}<p> <p><b>Description:</b><p> <p>{1}</p>,Sind diese Übersetzungen geeignet?<br><p><b>Einzelteilname:</b></p> <p>{0}<p> <p><b>Beschreibung:</b><p> <p>{1}</p>
 apps/bnovate/bnovate/public/js/doctype_includes/shipment.js,Cancel Pickup,Abholung stornieren
 apps/bnovate/bnovate/public/js/doctype_includes/shipment.js,Confirm Cancellation,Stornierung bestätigen
 apps/bnovate/bnovate/public/js/doctype_includes/shipment.js,Copy to RR,Kopie an RR
@@ -670,3 +670,4 @@ apps/bnovate/bnovate/bnovate/custom/quotation.json,Template Instructions,Anweisu
 apps/bnovate/bnovate/bnovate/custom/quotation.json,Only for templates. How to use the template,Nur für Vorlagen. Wie man die Vorlage verwendet
 apps/bnovate/bnovate/bnovate/custom/quotation.json,Template Purpose,Zweck der Vorlage
 apps/bnovate/bnovate/bnovate/custom/quotation.json,"Only for templates. When to choose this template, in a sentence or two","Nur für Vorlagen. Wann man diese Vorlage wählt, in ein bis zwei Sätzen"
+apps/bnovate/bnovate/public/js/doctype_includes/quotation.js,Are these translations suitable?<br><p><b>Section Header:</b></p> <p>{0}</p> <p><b>Item Name:</b></p> <p>{1}</p> <p><b>Description:</b></p> <p>{2}</p>,Sind diese Übersetzungen geeignet?<br><p><b>Abschnittsüberschrift:</b></p> <p>{0}</p> <p><b>Einzelteilname:</b></p> <p>{1}</p> <p><b>Beschreibung:</b></p> <p>{2}</p>

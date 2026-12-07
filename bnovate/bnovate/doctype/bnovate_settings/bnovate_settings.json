@@ -21,7 +21,6 @@
   "combase_api_key",
   "rms_api_token",
   "rms_company_id",
-  "deepl_api_key",
   "shipping_section",
   "use_live_api",
   "shipping_contact",
@@ -241,11 +240,6 @@
    "label": "Pallet Pickup Comment"
   },
   {
-   "fieldname": "deepl_api_key",
-   "fieldtype": "Data",
-   "label": "DeepL API Key"
-  },
-  {
    "fieldname": "fiscal_representation_comment",
    "fieldtype": "Text",
    "label": "Fiscal Representation Comment"
@@ -326,7 +320,7 @@
   }
  ],
  "issingle": 1,
- "modified": "2026-11-24 10:00:00.000000",
+ "modified": "2026-12-03 15:00:00.000000",
  "modified_by": "Administrator",
  "module": "bNovate",
  "name": "bNovate Settings",
