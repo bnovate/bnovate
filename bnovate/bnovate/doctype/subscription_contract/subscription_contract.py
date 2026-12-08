@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# Copyright (c) 2023, libracore and contributors
+# Copyright (c) 2023-2026, libracore and contributors
 # For license information, please see license.txt
 
 from __future__ import unicode_literals
@@ -118,9 +118,11 @@ def make_from_self(source_name, target_doc=None):
 		}
 	}, postprocess=postprocess)
 
-@frappe.whitelist()
+@frappe.whitelist(methods=["POST"])
 def end_contract(docname, end_date=None):
 	""" End a subscription before the planned end date """
+	if not frappe.has_permission("Subscription Contract", "write", docname):
+		frappe.throw( _("Not permitted"), frappe.PermissionError)
 	if end_date is None:
 		end_date = nowdate()
 

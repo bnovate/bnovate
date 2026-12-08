@@ -194,8 +194,8 @@ def get_invoiceable_entries(from_date=None, to_date=None, customer=None, doctype
         )
         LEFT JOIN (
           SELECT
-          	stc.parent,
-          	stc.tax_amount as shipping
+            stc.parent,
+            stc.tax_amount as shipping
           FROM `tabSales Taxes and Charges` stc
           WHERE stc.account_head = "{shipping_account}"
         ) as dns ON dns.parent = dn.name # DNS = Delivery Note Shipping
@@ -319,6 +319,9 @@ def check_invoice_status(docname, end_date):
 
     Empty list if invoices are up to date.
     """
+    # check for desk access of the user
+    if not frappe.get_doc("User", frappe.session.user).has_desk_access():
+        frappe.throw( _("Not permitted"), frappe.PermissionError)
     # Elementary SQL injection prevention...
     if not re.match(r'^SC-\d{5}(-\d+)?$', docname):
         frappe.throw("Invalid docname for Subscription Contract: {}".format(docname))

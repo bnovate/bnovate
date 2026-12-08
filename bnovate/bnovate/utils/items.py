@@ -1,28 +1,28 @@
-# (C) 2023, bNovate
+# (C) 2023-2026, bNovate
 #
 # General utility functions for working with items
 
 import frappe
 from frappe.client import attach_file
 from frappe.exceptions import DuplicateEntryError 
+from frappe import _
 
 def get_highest_item_code(prefix=1):
     """ Return highest item code in a naming series """
 
     query = """
-    --  --sql
-SELECT MAX(item_code) as item_code
-FROM `tabItem`
-WHERE item_code LIKE "{prefix}%"
-;
-    """.format(prefix=prefix)
-    data = frappe.db.sql(query, as_dict=True)
+        SELECT MAX(`item_code`) AS `item_code`
+        FROM `tabItem`
+        WHERE `item_code` LIKE %(prefix)s
+        ;
+    """
+    data = frappe.db.sql(query, {'prefix': "{0}%".format(prefix)}, as_dict=True)
     if data:
         return data[0].item_code
     return None
 
 
-@frappe.whitelist()
+@frappe.whitelist(methods=["POST"])
 def get_next_item_code(prefix):
     """ Return next item code in naming series, with .01 suffix .
 
@@ -42,7 +42,7 @@ def get_next_item_code(prefix):
     
     return "{}.01".format(last_code + 1)
 
-@frappe.whitelist()
+@frappe.whitelist(methods=["POST"])
 def get_item_codes(prefix):
     """ Return list of all item codes matching the prefix.
     
@@ -55,24 +55,24 @@ def get_item_codes(prefix):
     """
 
     query = """
-    --  --sql
-SELECT item_code
-FROM `tabItem`
-WHERE item_code LIKE "{prefix}%"
-;
-    """.format(prefix=prefix)
-    data = frappe.db.sql(query, as_dict=True)
+        SELECT `item_code`
+        FROM `tabItem`
+        WHERE `item_code` LIKE %(prefix)s
+        ;
+    """
+    data = frappe.db.sql(query, {'prefix': "{0}%".format(prefix)}, as_dict=True)
     return [d.item_code for d in data]  
 
 
-@frappe.whitelist()
+@frappe.whitelist(methods=["POST"])
 def set_naming_series(prefix, number=0):
     """ Reset / modify naming series """
     res = frappe.db.sql("""
-        UPDATE `tabSeries`
-        SET current = {number}
-        WHERE name LIKE "{prefix}"
-    """.format(number=number, prefix=prefix))
+            UPDATE `tabSeries`
+            SET `current` = %(number)s
+            WHERE name LIKE %(prefix)s
+        """, {'number': number, 'prefix': "{0}%".format(prefix)}
+    )
     frappe.db.commit()
     return res
 
@@ -83,7 +83,10 @@ def get_naming_series():
 @frappe.whitelist()
 def get_item(item_code):
     """ Return item details for a given item code """
-    item = frappe.get_doc("Item", item_code).as_dict()
+    item_doc = frappe.get_doc("Item", item_code)
+    if not item_doc.has_permission("read"):
+        frappe.throw( _("Not permitted"), frappe.PermissionError)
+    item = item_doc.as_dict()
     item["attachments"] = get_attachments(item_code)
     return item
 
@@ -102,7 +105,7 @@ def get_attachments(item_code):
 # TODO: check that odd-items are only ever part of R&D group?
 
     
-@frappe.whitelist()
+@frappe.whitelist(methods=["POST"])
 def create_item(item_name, description, item_code=None, prefix="1"):
     """ Create item based on a naming series 
 
@@ -132,7 +135,7 @@ def create_item(item_name, description, item_code=None, prefix="1"):
     return item.name
 
     
-@frappe.whitelist()
+@frappe.whitelist(methods=["POST"])
 def upload_attachments(item_code, ignore_duplicate_error=False):
     """ Upload attachments to an item.  
 
@@ -195,7 +198,7 @@ def upload_attachments(item_code, ignore_duplicate_error=False):
 
 
         
-@frappe.whitelist()
+@frappe.whitelist(methods=["POST"])
 def update_item(item_code, **kwargs):
     """ Update item details for a given item code. """
     changes = {"item_code": item_code}
@@ -259,7 +262,7 @@ def _strip_metadata(doc_dict):
     return cleaned
 
 
-@frappe.whitelist()
+@frappe.whitelist(methods=["POST"])
 def duplicate_item(item_code, new_item_code):
     """ Duplicate an existing Item under a new item code.
 
