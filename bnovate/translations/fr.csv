@@ -600,7 +600,7 @@ apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal_pdf.py,Append
 apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal_pdf.py,The attached file {0} could not be read as a PDF.,Le fichier joint {0} n'a pas pu être lu comme PDF.
 apps/bnovate/bnovate/bnovate/doctype/bnovate_settings/bnovate_settings.json,AI Glossary,Glossaire IA
 apps/bnovate/bnovate/bnovate/doctype/bnovate_settings/bnovate_settings.json,Glossary,Glossaire
-apps/bnovate/bnovate/bnovate/print_format/sales_proposal/sales_proposal.json,Variant {0}: {1},Variante {0} : {1}
+apps/bnovate/bnovate/bnovate/print_format/sales_proposal/sales_proposal.json,Offer {0}: {1},Offre {0} : {1}
 apps/bnovate/bnovate/bnovate/print_format/sales_proposal/sales_proposal.json,Variant {0},Variante {0}
 apps/bnovate/bnovate/bnovate/doctype/sales_proposal_quotation/sales_proposal_quotation.json,Variant Title,Titre de la variante
 apps/bnovate/bnovate/bnovate/doctype/sales_proposal_quotation/sales_proposal_quotation.json,Variant Description,Description de la variante
@@ -678,3 +678,4 @@ apps/bnovate/bnovate/bnovate/doctype/sales_proposal_quotation/sales_proposal_quo
 apps/bnovate/bnovate/bnovate/doctype/bnovate_settings/bnovate_settings.json,AI Product Knowledge,Connaissance des produits (IA)
 apps/bnovate/bnovate/bnovate/doctype/bnovate_settings/bnovate_settings.json,Product Knowledge,Connaissance des produits
 apps/bnovate/bnovate/bnovate/doctype/bnovate_settings/bnovate_settings.json,"Appended to the system instructions of the cover letter and the variants, which write about the products (not to the translations), and given to agents by the tool get_product_knowledge.","Ajouté aux instructions système de la lettre d'accompagnement et des variantes, qui parlent des produits (pas aux traductions), et fourni aux agents par l'outil get_product_knowledge."
+apps/bnovate/bnovate/bnovate/doctype/bnovate_settings/bnovate_settings.json,AI System Instructions for Sales,Instructions système IA pour la vente

@@ -597,7 +597,7 @@ apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal_pdf.py,Append
 apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal_pdf.py,The attached file {0} could not be read as a PDF.,Die angehängte Datei {0} konnte nicht als PDF gelesen werden.
 apps/bnovate/bnovate/bnovate/doctype/bnovate_settings/bnovate_settings.json,AI Glossary,KI-Glossar
 apps/bnovate/bnovate/bnovate/doctype/bnovate_settings/bnovate_settings.json,Glossary,Glossar
-apps/bnovate/bnovate/bnovate/print_format/sales_proposal/sales_proposal.json,Variant {0}: {1},Variante {0}: {1}
+apps/bnovate/bnovate/bnovate/print_format/sales_proposal/sales_proposal.json,Offer {0}: {1},Angebot {0}: {1}
 apps/bnovate/bnovate/bnovate/print_format/sales_proposal/sales_proposal.json,Variant {0},Variante {0}
 apps/bnovate/bnovate/bnovate/doctype/sales_proposal_quotation/sales_proposal_quotation.json,Variant Title,Titel der Variante
 apps/bnovate/bnovate/bnovate/doctype/sales_proposal_quotation/sales_proposal_quotation.json,Variant Description,Beschreibung der Variante
@@ -676,3 +676,4 @@ apps/bnovate/bnovate/bnovate/doctype/sales_proposal_quotation/sales_proposal_quo
 apps/bnovate/bnovate/bnovate/doctype/bnovate_settings/bnovate_settings.json,AI Product Knowledge,Produktwissen (KI)
 apps/bnovate/bnovate/bnovate/doctype/bnovate_settings/bnovate_settings.json,Product Knowledge,Produktwissen
 apps/bnovate/bnovate/bnovate/doctype/bnovate_settings/bnovate_settings.json,"Appended to the system instructions of the cover letter and the variants, which write about the products (not to the translations), and given to agents by the tool get_product_knowledge.","Wird den System-Anweisungen des Begleitschreibens und der Varianten hinzugefügt, die über die Produkte schreiben (nicht den Übersetzungen), und den Agenten durch das Tool get_product_knowledge geliefert."
+apps/bnovate/bnovate/bnovate/doctype/bnovate_settings/bnovate_settings.json,AI System Instructions for Sales,KI-System-Anweisungen für den Vertrieb

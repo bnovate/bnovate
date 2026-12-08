@@ -44,16 +44,17 @@
   "column_break_ai",
   "gemini_model",
   "gemini_fallback_model",
+  "ai_glossary_section",
+  "ai_glossary",
+  "column_break_ai_glossary",
+  "translation_system_instructions",
+  "product_knowledge_section",
+  "product_knowledge",
   "ai_instructions_section",
   "cover_letter_system_instructions",
   "variants_system_instructions",
-  "cost_simulation_system_instructions",
-  "column_break_ai_instructions",
-  "translation_system_instructions",
-  "ai_glossary_section",
-  "ai_glossary",
-  "product_knowledge_section",
-  "product_knowledge"
+  "column_break_50",
+  "cost_simulation_system_instructions"
  ],
  "fields": [
   {
@@ -283,7 +284,7 @@
    "description": "Sent to the model with every request, before the content. The output format (JSON) is added automatically: do not describe it here.",
    "fieldname": "ai_instructions_section",
    "fieldtype": "Section Break",
-   "label": "AI System Instructions"
+   "label": "AI System Instructions for Sales"
   },
   {
    "fieldname": "cover_letter_system_instructions",
@@ -299,10 +300,6 @@
    "fieldname": "cost_simulation_system_instructions",
    "fieldtype": "Long Text",
    "label": "Cost Simulation System Instructions"
-  },
-  {
-   "fieldname": "column_break_ai_instructions",
-   "fieldtype": "Column Break"
   },
   {
    "fieldname": "translation_system_instructions",
@@ -330,10 +327,18 @@
    "fieldname": "product_knowledge",
    "fieldtype": "Long Text",
    "label": "Product Knowledge"
+  },
+  {
+   "fieldname": "column_break_ai_glossary",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_50",
+   "fieldtype": "Column Break"
   }
  ],
  "issingle": 1,
- "modified": "2026-12-07 17:46:30.809176",
+ "modified": "2026-12-08 13:29:26.139086",
  "modified_by": "Administrator",
  "module": "bNovate",
  "name": "bNovate Settings",
