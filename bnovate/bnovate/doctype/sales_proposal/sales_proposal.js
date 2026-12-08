@@ -361,6 +361,9 @@ async function custom_mail_dialog(frm) {
 		stop_progress();
 	}
 
+	// The file was attached on the server: tell the form, otherwise the email dialog and the sidebar don't list it before a reload.
+	frm.attachments.update_attachment(file);
+
 	if (file.file_size > 10 * 1024 * 1024) {
 		frappe.show_alert({
 			message: __('The PDF is {0} MB. Many mail servers refuse emails of that size.', [(file.file_size / 1048576).toFixed(1)]),
