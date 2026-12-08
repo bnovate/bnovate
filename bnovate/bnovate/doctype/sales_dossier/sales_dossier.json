@@ -1,7 +1,7 @@
 {
  "autoname": "PROP-.#####",
  "creation": "2026-11-17 15:30:00.000000",
- "default_print_format": "Sales Proposal",
+ "default_print_format": "Sales Dossier",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
@@ -33,11 +33,11 @@
   "letter_section",
   "generate_letter",
   "cover_letter",
-  "quotations_section",
-  "generate_variants",
-  "quotations",
-  "variants_section",
-  "variant_items",
+  "proposals_section",
+  "describe_proposals",
+  "proposals",
+  "highlights_section",
+  "highlights",
   "appendices_section",
   "appendices",
   "print_section",
@@ -161,7 +161,7 @@
   {
    "fieldname": "elements_section",
    "fieldtype": "Section Break",
-   "label": "Proposal Elements"
+   "label": "Dossier Elements"
   },
   {
    "description": "What is the customer trying to achieve or solve?",
@@ -192,15 +192,15 @@
    "label": "Letter"
   },
   {
-   "fieldname": "quotations_section",
+   "fieldname": "proposals_section",
    "fieldtype": "Section Break",
-   "label": "Linked Quotations"
+   "label": "Proposals"
   },
   {
-   "fieldname": "quotations",
+   "fieldname": "proposals",
    "fieldtype": "Table",
-   "label": "Quotations",
-   "options": "Sales Proposal Quotation"
+   "label": "Proposals",
+   "options": "Sales Dossier Proposal"
   },
   {
    "collapsible": 1,
@@ -218,31 +218,31 @@
   },
   {
    "collapsible": 1,
-   "description": "The key products of each variant, with their picture, in the page of the variants. Filled in by Generate Variants, yours to edit.",
-   "fieldname": "variants_section",
+   "description": "The key products of each proposal, with their picture, in the page of the proposals. Filled in by Describe Proposals, yours to edit.",
+   "fieldname": "highlights_section",
    "fieldtype": "Section Break",
-   "label": "Variant Products"
+   "label": "Highlights"
   },
   {
-   "fieldname": "variant_items",
+   "fieldname": "highlights",
    "fieldtype": "Table",
-   "label": "Variant Products",
-   "options": "Sales Proposal Variant Item"
+   "label": "Highlights",
+   "options": "Sales Dossier Highlight"
   },
   {
-   "description": "Writes the two paragraphs of each variant, fills in its products, and calculates its cost simulation.",
-   "fieldname": "generate_variants",
+   "description": "Writes the two paragraphs of each proposal, fills in its highlights, and calculates its cost simulation.",
+   "fieldname": "describe_proposals",
    "fieldtype": "Button",
-   "label": "Generate Variants"
+   "label": "Describe Proposals"
   },
   {
-   "description": "Drafts the letter based on the proposal elements.",
+   "description": "Drafts the letter based on the dossier elements.",
    "fieldname": "generate_letter",
    "fieldtype": "Button",
    "label": "Generate Letter"
   },
   {
-   "description": "If a Salesforce opportunity is related to this proposal, link it here.",
+   "description": "If a Salesforce opportunity is related to this dossier, link it here.",
    "fieldname": "opportunity_link",
    "fieldtype": "Data",
    "label": "Opportunity Link"
@@ -253,7 +253,7 @@
    "label": "Opportunity Link HTML"
   },
   {
-   "description": "PDFs added at the end of the proposal, after the quotations, in this order. Files dropped on this form are added here.",
+   "description": "PDFs added at the end of the dossier, after the quotations, in this order. Files dropped on this form are added here.",
    "fieldname": "appendices_section",
    "fieldtype": "Section Break",
    "label": "Appendices"
@@ -262,7 +262,7 @@
    "fieldname": "appendices",
    "fieldtype": "Table",
    "label": "Appendices",
-   "options": "Sales Proposal Appendix"
+   "options": "Sales Dossier Appendix"
   },
   {
    "description": "From the first linked quotation, else from the customer.",
@@ -273,7 +273,7 @@
    "read_only": 1
   },
   {
-   "description": "The PDF made for the email, attached to this proposal. Replaced when the proposal or its quotations change.",
+   "description": "The PDF made for the email, attached to this dossier. Replaced when the dossier or its quotations change.",
    "fieldname": "pdf_file",
    "fieldtype": "Data",
    "hidden": 1,
@@ -292,10 +292,10 @@
    "read_only": 1
   }
  ],
- "modified": "2026-12-08 11:48:18.740300",
+ "modified": "2026-12-08 15:00:00.000000",
  "modified_by": "Administrator",
  "module": "bNovate",
- "name": "Sales Proposal",
+ "name": "Sales Dossier",
  "owner": "Administrator",
  "permissions": [
   {

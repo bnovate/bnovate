@@ -1,16 +1,16 @@
 # (C) 2026, bNovate
 #
-# PDF of a Sales Proposal: a branded cover page, the cover letter and the variants (if they are described), then the appendices: a branded "Appendix" page,
-# the linked quotations, and the PDFs attached to the proposal.
+# PDF of a Sales Dossier: a branded cover page, the cover letter and the proposals (if they are described), then the appendices: a branded "Appendix" page,
+# the linked quotations, and the PDFs attached to the dossier.
 #
-# - The cover and the appendix page are rendered from bn_sales_proposal_cover.html (next to this file) by wkhtmltopdf, full bleed (no margins,
-#   no letterhead). The letter and the variants are the "Sales Proposal" print format (one document, so the page
+# - The cover and the appendix page are rendered from bn_sales_dossier_cover.html (next to this file) by wkhtmltopdf, full bleed (no margins,
+#   no letterhead). The letter and the proposals are the "Sales Dossier" print format (one document, so the page
 #   numbers run through both), and each quotation is printed with the "Quotation" print format. The PDFs are merged, so "Page X of Y" of
 #   each part only counts its own pages.
-# - The big title of the cover is the title of the proposal, shrunk and wrapped to fit.
+# - The big title of the cover is the title of the dossier, shrunk and wrapped to fit.
 # - Fonts and images are embedded in the HTML as data URIs: Frappe's PDF generation does not allow local files.
 #
-# Called from sales_proposal.js through download_sales_proposal_pdf() (always makes a new PDF) and create_email_pdf() (reuses the PDF
+# Called from sales_dossier.js through download_sales_dossier_pdf() (always makes a new PDF) and create_email_pdf() (reuses the PDF
 # of the email if nothing changed since, see get_pdf_signature()).
 
 import base64
@@ -29,7 +29,7 @@ from frappe.www.printview import get_print_format_doc
 from PIL import ImageFont
 from PyPDF2 import PdfFileReader, PdfFileWriter
 
-LETTER_PRINT_FORMAT = "Sales Proposal"
+LETTER_PRINT_FORMAT = "Sales Dossier"
 EMAIL_PDF_MAX_SIZE = 50 * 1024 * 1024  # bytes. Frappe refuses files of more than 10 MB, but the appendices can make the PDF larger.
 QUOTATION_PRINT_FORMAT = "Quotation"
 
@@ -95,11 +95,11 @@ def fit_title(title):
 def get_branded_page_pdf(kicker, title, rows=(), minimal=False):
     """ Return a full page with the bNovate branding as PDF bytes: the cover, or the page that introduces the appendices.
 
-    kicker: small text above the title. title: big title. rows: (label, value) pairs under the title.
+    kicker: small text above the title (none: leave it out). title: big title. rows: (label, value) pairs under the title.
     minimal: no logo and contact details, just a gradient at the bottom.
     """
     title_lines, title_size = fit_title(title)
-    html = frappe.render_template("bnovate/doctype/sales_proposal/bn_sales_proposal_cover.html", {
+    html = frappe.render_template("bnovate/doctype/sales_dossier/bn_sales_dossier_cover.html", {
         "kicker": kicker,
         "title_lines": title_lines,
         "title_size": title_size,
@@ -128,21 +128,21 @@ def get_branded_page_pdf(kicker, title, rows=(), minimal=False):
 def get_cover_pdf(title, date, contact=None):
     """ Return the cover page as PDF bytes.
 
-    title: big title. date: date of the proposal. contact: name of the sales contact of the customer.
+    title: big title. date: date of the dossier. contact: name of the sales contact of the customer.
     """
     rows = [(_("Date"), formatdate(date, DATE_FORMAT) if date else "")]
     if contact:
         rows.append((_("Your contact"), contact))
-    return get_branded_page_pdf(_("Sales Proposal"), title, rows)
+    return get_branded_page_pdf("", title, rows)
 
 
 def get_appendix_pdf():
     """ Return the page that separates the cover letter from the appendices (quotations and attached PDFs), as PDF bytes. """
-    return get_branded_page_pdf(_("Sales Proposal"), _("Appendix"), minimal=True)
+    return get_branded_page_pdf(_("Sales Dossier"), _("Appendix"), minimal=True)
 
 
 def get_appendices(doc):
-    """ The PDFs of the Appendices table of a Sales Proposal, in the order of the table, as a list of PdfFileReader. """
+    """ The PDFs of the Appendices table of a Sales Dossier, in the order of the table, as a list of PdfFileReader. """
     readers = []
     for row in doc.appendices:
         try:
@@ -176,7 +176,7 @@ def get_print_pdf(doctype, name, print_format, lang=None):
 
 
 def _in_language(lang, function, *args):
-    """ Call function with the language of the proposal. """
+    """ Call function with the language of the dossier. """
     previous_lang = frappe.local.lang
     try:
         frappe.local.lang = lang or previous_lang
@@ -185,23 +185,23 @@ def _in_language(lang, function, *args):
         frappe.local.lang = previous_lang
 
 
-def get_sales_proposal_pdf(name):
-    """ PDF of a Sales Proposal: cover, cover letter (if there is one) and the variants (if they are described), then the appendices
+def get_sales_dossier_pdf(name):
+    """ PDF of a Sales Dossier: cover, cover letter (if there is one) and the proposals (if they are described), then the appendices
     (if there are any): the page that introduces them, the linked quotations in the order of the table, and the PDFs of the
     Appendices table.
     """
-    doc = frappe.get_doc("Sales Proposal", name)
+    doc = frappe.get_doc("Sales Dossier", name)
     doc.check_permission("read")
 
     appendices = get_appendices(doc)
 
     # What to print, in order. Each job makes the PDF of one part.
     jobs = [lambda: _in_language(doc.language, get_cover_pdf, doc.title or doc.customer_name, doc.transaction_date, doc.sales_contact_name)]
-    if strip_html(doc.cover_letter or "").strip() or any(row.variant_title for row in doc.quotations):
-        jobs.append(lambda: get_print_pdf("Sales Proposal", name, LETTER_PRINT_FORMAT, doc.language))
-    if appendices or doc.quotations:
+    if strip_html(doc.cover_letter or "").strip() or any(row.proposal_title for row in doc.proposals):
+        jobs.append(lambda: get_print_pdf("Sales Dossier", name, LETTER_PRINT_FORMAT, doc.language))
+    if appendices or doc.proposals:
         jobs.append(lambda: _in_language(doc.language, get_appendix_pdf))
-    for row in doc.quotations:
+    for row in doc.proposals:
         jobs.append(lambda quotation=row.quotation: get_print_pdf("Quotation", quotation, QUOTATION_PRINT_FORMAT, doc.language))
 
     readers = [PdfFileReader(io.BytesIO(job())) for job in jobs]
@@ -214,10 +214,10 @@ def get_sales_proposal_pdf(name):
 
 
 @frappe.whitelist()
-def download_sales_proposal_pdf(name):
-    """ Download a Sales Proposal as PDF. """
+def download_sales_dossier_pdf(name):
+    """ Download a Sales Dossier as PDF. """
     frappe.local.response.filename = "{0}.pdf".format(name)
-    frappe.local.response.filecontent = get_sales_proposal_pdf(name)
+    frappe.local.response.filecontent = get_sales_dossier_pdf(name)
     frappe.local.response.type = "pdf"
 
 
@@ -225,21 +225,21 @@ def download_sales_proposal_pdf(name):
 def _code_version():
     """ Hash of the code and template that make the PDF: a change invalidates the PDFs made before. """
     h = hashlib.sha1()
-    for path in (os.path.splitext(__file__)[0] + ".py", frappe.get_app_path("bnovate", "bnovate", "doctype", "sales_proposal", "bn_sales_proposal_cover.html")):
+    for path in (os.path.splitext(__file__)[0] + ".py", frappe.get_app_path("bnovate", "bnovate", "doctype", "sales_dossier", "bn_sales_dossier_cover.html")):
         with open(path, "rb") as f:
             h.update(f.read())
     return h.hexdigest()
 
 
 def get_pdf_signature(doc):
-    """ Fingerprint of everything the PDF of a Sales Proposal is made from: the proposal (which includes its cover letter, variants and the tables of
+    """ Fingerprint of everything the PDF of a Sales Dossier is made from: the dossier (which includes its cover letter, proposals and the tables of
     quotations and appendices), the quotations, the appendix files, the two print formats and the code. When it is the same, the PDF would be the same.
 
     Cheaper and more reliable than comparing PDFs: the bytes of two PDFs of the same content are never equal (they embed dates).
     Not covered: changes to Items (image, descriptions) and to the letterhead, which do not change the quotations. Download makes a fresh PDF
     for those cases.
     """
-    quotations = [row.quotation for row in doc.quotations if row.quotation]
+    quotations = [row.quotation for row in doc.proposals if row.quotation]
     urls = [row.file for row in doc.appendices if row.file]
     inputs = [
         doc.name, doc.modified, doc.language or frappe.local.lang, _code_version(),
@@ -252,16 +252,16 @@ def get_pdf_signature(doc):
 
 @frappe.whitelist()
 def create_email_pdf(name):
-    """ PDF of a Sales Proposal for the email dialog, attached to the proposal.
+    """ PDF of a Sales Dossier for the email dialog, attached to the dossier.
 
     If nothing changed since the last one (see get_pdf_signature()), that one is returned: no new PDF, no new attachment. Otherwise a new one is
-    made and replaces it, so the proposal has at most one such PDF. The one that was sent stays with the email (Frappe attaches a copy to the
+    made and replaces it, so the dossier has at most one such PDF. The one that was sent stays with the email (Frappe attaches a copy to the
     Communication, and only removes a file from the disk when no other record uses it).
 
     Return the file as the email dialog expects it (name, file_name, file_url, file_size, is_private), plus the signature and `replaced`, the name of
     the file that was removed, for the form.
     """
-    doc = frappe.get_doc("Sales Proposal", name)
+    doc = frappe.get_doc("Sales Dossier", name)
     doc.check_permission("read")
 
     signature = get_pdf_signature(doc)
@@ -271,7 +271,7 @@ def create_email_pdf(name):
         return {"name": previous.name, "file_name": previous.file_name, "file_url": previous.file_url, "file_size": previous.file_size,
                 "is_private": 1, "signature": signature}
 
-    pdf = get_sales_proposal_pdf(name)
+    pdf = get_sales_dossier_pdf(name)
 
     replaced = None
     if previous:
@@ -283,7 +283,7 @@ def create_email_pdf(name):
         "file_name": "{0} {1}.pdf".format(name, frappe.utils.now_datetime().strftime("%Y-%m-%d %H%M")),
         "content": pdf,
         "is_private": 1,
-        "attached_to_doctype": "Sales Proposal",
+        "attached_to_doctype": "Sales Dossier",
         "attached_to_name": name,
     })
     previous_limit = frappe.conf.get("max_file_size")
@@ -293,7 +293,7 @@ def create_email_pdf(name):
     finally:
         frappe.conf.max_file_size = previous_limit
 
-    # update_modified=False: the signature includes the date of the proposal
-    frappe.db.set_value("Sales Proposal", name, {"pdf_file": file.name, "pdf_signature": signature}, update_modified=False)
+    # update_modified=False: the signature includes the date of the dossier
+    frappe.db.set_value("Sales Dossier", name, {"pdf_file": file.name, "pdf_signature": signature}, update_modified=False)
     return {"name": file.name, "file_name": file.file_name, "file_url": file.file_url, "file_size": len(pdf),
             "is_private": 1, "signature": signature, "replaced": replaced}

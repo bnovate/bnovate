@@ -29,7 +29,7 @@ def get_whitelisted_setting(key):
         "dn_template",
         "sinv_template",
         "payment_reminder_template",
-        "sales_proposal_template",
+        "sales_dossier_template",
         "qc_workstation",
     )
 

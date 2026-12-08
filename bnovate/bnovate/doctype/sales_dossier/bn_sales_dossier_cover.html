@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-{#- Cover page of Sales Proposal PDFs, and the page that introduces the appendices (`minimal`: no logo and contact, an orange gradient at the bottom as on our slides), rendered by wkhtmltopdf (see sales_proposal_pdf.py).
+{#- Cover page of Sales Dossier PDFs, and the page that introduces the appendices (`minimal`: no logo and contact, an orange gradient at the bottom as on our slides), rendered by wkhtmltopdf (see sales_dossier_pdf.py).
     A4, full bleed. Positions are in pt, copied from the reportlab reference of the marketing kit.
     Fonts and images are embedded as data URIs, wkhtmltopdf is not allowed to read local files. -#}
 <html>
@@ -18,7 +18,7 @@
     .background { left: 0; top: 0; height: 842pt; }
 
     .kicker { left: 56.5pt; top: 81.5pt; font-size: 10.5pt; line-height: 12pt; font-weight: 700; color: #f28f25; text-transform: uppercase; }
-    .title { left: 56.5pt; top: 103.6pt; font-weight: 600; color: #ffffff; }  /* size and lines are fitted in sales_proposal_pdf.py */
+    .title { left: 56.5pt; top: 103.6pt; font-weight: 600; color: #ffffff; }  /* size and lines are fitted in sales_dossier_pdf.py */
     .accent { left: 56pt; top: 229.8pt; width: 190pt; height: 2.2pt; background: -webkit-linear-gradient(left, #f28f25, #0a1a2b); }
 
     .label { left: 56.5pt; font-size: 8.5pt; line-height: 10pt; font-weight: 700; color: #8bacc8; text-transform: uppercase; }
@@ -36,7 +36,7 @@
 <div class="page">
     <img class="background" src="data:image/png;base64,{{ images["cover_bg"] }}">
 
-    <div class="kicker">{{ kicker }}</div>
+    {% if kicker %}<div class="kicker">{{ kicker }}</div>{% endif %}
     <div class="title" style="font-size: {{ title_size }}pt; line-height: {{ title_line_height }}pt;">{% for line in title_lines %}{{ line | e }}{% if not loop.last %}<br>{% endif %}{% endfor %}</div>
     <div class="accent"></div>
 

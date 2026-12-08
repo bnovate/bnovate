@@ -15,7 +15,7 @@ frappe.ui.form.on("Customer", {
             'label': 'Support',
         })
         frm.dashboard.add_transactions({
-            'items': ['Sales Proposal'],
+            'items': ['Sales Dossier'],
             'label': __('Pre Sales'),  // the group of the Quotations
         })
     },

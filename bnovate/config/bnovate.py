@@ -10,8 +10,8 @@ def get_data():
             "items": [
                 {
                     "type": "doctype",
-                    "name": "Sales Proposal",
-                    "label": _("Sales Proposal"),
+                    "name": "Sales Dossier",
+                    "label": _("Sales Dossier"),
                     "description": _("Cover page, cover letter and quotations for a customer")
                 }
             ]

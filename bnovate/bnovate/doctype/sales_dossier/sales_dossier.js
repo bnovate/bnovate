@@ -1,7 +1,7 @@
 // Copyright (c) 2026, bnovate, libracore and contributors
 // For license information, please see license.txt
 
-frappe.ui.form.on('Sales Proposal', {
+frappe.ui.form.on('Sales Dossier', {
 	setup(frm) {
 		frm.set_query('customer_address', () => ({
 			query: 'frappe.contacts.doctype.address.address.address_query',
@@ -14,8 +14,8 @@ frappe.ui.form.on('Sales Proposal', {
 		}));
 
 		// The quotations of this customer, most recent first. The search also looks into the items of the quotations.
-		frm.set_query('quotation', 'quotations', (doc) => ({
-			query: 'bnovate.bnovate.doctype.sales_proposal.sales_proposal.quotation_query',
+		frm.set_query('quotation', 'proposals', (doc) => ({
+			query: 'bnovate.bnovate.doctype.sales_dossier.sales_dossier.quotation_query',
 			filters: { customer: doc.customer },
 		}));
 	},
@@ -35,13 +35,13 @@ frappe.ui.form.on('Sales Proposal', {
 		add_appendix_listener(frm);
 		if (!frm.is_new()) {
 			add_download_button(frm);
-			// Envelope icon, like on the Sales Order: email the PDF to the contact of the proposal
+			// Envelope icon, like on the Sales Order: email the PDF to the contact of the dossier
 			bnovate.utils.add_email_icon(frm, custom_mail_dialog);
 		}
 
 		show_opportunity_link(frm);
 		add_sparkle(frm, 'generate_letter');
-		add_sparkle(frm, 'generate_variants');
+		add_sparkle(frm, 'describe_proposals');
 	},
 
 	opportunity_link(frm) {
@@ -53,9 +53,9 @@ frappe.ui.form.on('Sales Proposal', {
 		write_letter(frm);
 	},
 
-	generate_variants(frm) {
+	describe_proposals(frm) {
 		// the button above the Linked Quotations
-		write_variants(frm);
+		write_proposals(frm);
 	},
 
 	async customer(frm) {
@@ -65,7 +65,7 @@ frappe.ui.form.on('Sales Proposal', {
 
 		const previous_name = frm.doc.customer_name;
 		const resp = await frappe.call({
-			method: 'bnovate.bnovate.doctype.sales_proposal.sales_proposal.get_customer_details',
+			method: 'bnovate.bnovate.doctype.sales_dossier.sales_dossier.get_customer_details',
 			args: { customer: frm.doc.customer },
 		});
 
@@ -117,22 +117,22 @@ frappe.ui.form.on('Sales Proposal', {
 	},
 });
 
-// The currency of the proposal picks the bank account (IBAN) in the footer of the PDF: it is the currency of the first quotation, else of the
-// customer. The server works it out again when the proposal is saved.
+// The currency of the dossier picks the bank account (IBAN) in the footer of the PDF: it is the currency of the first quotation, else of the
+// customer. The server works it out again when the dossier is saved.
 async function update_currency(frm) {
 	const resp = await frappe.call({
-		method: 'bnovate.bnovate.doctype.sales_proposal.sales_proposal.get_currency',
+		method: 'bnovate.bnovate.doctype.sales_dossier.sales_dossier.get_currency',
 		args: {
 			customer: frm.doc.customer,
 			company: frm.doc.company,
-			quotations: (frm.doc.quotations || []).map(row => row.quotation),
+			quotations: (frm.doc.proposals || []).map(row => row.quotation),
 		},
 	});
 	await frm.set_value('currency', resp.message || null);
 }
 
 function add_download_button(frm) {
-	const url = frappe.urllib.get_full_url('/api/method/bnovate.bnovate.doctype.sales_proposal.sales_proposal_pdf.download_sales_proposal_pdf?'
+	const url = frappe.urllib.get_full_url('/api/method/bnovate.bnovate.doctype.sales_dossier.sales_dossier_pdf.download_sales_dossier_pdf?'
 		+ 'name=' + encodeURIComponent(frm.doc.name)
 	);
 
@@ -191,7 +191,7 @@ function add_sparkle(frm, fieldname) {
 async function write_letter(frm) {
 	const elements = ['needs_identified', 'solution_proposed', 'benefits_expected'];
 	if (!elements.some(fieldname => (frm.doc[fieldname] || '').trim())) {
-		frappe.msgprint(__('Please fill in the Proposal Elements first.'));
+		frappe.msgprint(__('Please fill in the Dossier Elements first.'));
 		return;
 	}
 
@@ -212,58 +212,58 @@ async function write_letter(frm) {
 	});
 }
 
-// Have each quotation described as a variant by the AI
-async function write_variants(frm) {
-	if (!(frm.doc.quotations || []).some(row => row.quotation)) {
+// Have each quotation described as a proposal by the AI
+async function write_proposals(frm) {
+	if (!(frm.doc.proposals || []).some(row => row.quotation)) {
 		frappe.msgprint(__('Please add the quotations first.'));
 		return;
 	}
 
-	const result = await bnovate.ai.generate_variants(frm.doc);
+	const result = await bnovate.ai.describe_proposals(frm.doc);
 	if (!result) return;
 
 	const regenerated = new Set();
-	for (const variant of result.variants) {
-		const row = frm.doc.quotations.find(r => r.quotation === variant.quotation);
+	for (const proposal of result.proposals) {
+		const row = frm.doc.proposals.find(r => r.quotation === proposal.quotation);
 		if (!row) continue;
-		regenerated.add(variant.quotation);
+		regenerated.add(proposal.quotation);
 		await frappe.model.set_value(row.doctype, row.name, {
-			variant_intro: variant.intro,
-			variant_benefits: variant.benefits,
+			proposal_intro: proposal.intro,
+			proposal_benefits: proposal.benefits,
 		});
 	}
 
-	// Products of the variants that were just written replace the old ones; the others are kept. Rows follow the order of the quotations.
+	// Products of the proposals that were just written replace the old ones; the others are kept. Rows follow the order of the quotations.
 	const fresh = {};
-	for (const variant of result.variants) {
-		fresh[variant.quotation] = variant.items.map(item => Object.assign({ quotation: variant.quotation }, item));
+	for (const proposal of result.proposals) {
+		fresh[proposal.quotation] = proposal.items.map(item => Object.assign({ quotation: proposal.quotation }, item));
 	}
 	const kept = {};
-	for (const row of frm.doc.variant_items || []) {
+	for (const row of frm.doc.highlights || []) {
 		if (!regenerated.has(row.quotation)) {
 			(kept[row.quotation] = kept[row.quotation] || []).push(
 				{ quotation: row.quotation, item_code: row.item_code, item_name: row.item_name, description: row.description, image: row.image });
 		}
 	}
 	const items = [];
-	for (const row of frm.doc.quotations) {
+	for (const row of frm.doc.proposals) {
 		items.push(...(fresh[row.quotation] || kept[row.quotation] || []));
 		delete fresh[row.quotation];
 		delete kept[row.quotation];
 	}
 	items.push(...Object.values(kept).flat());
 
-	frm.clear_table('variant_items');
+	frm.clear_table('highlights');
 	for (const item of items) {
-		frm.add_child('variant_items', item);
+		frm.add_child('highlights', item);
 	}
-	frm.refresh_field('quotations');
-	frm.refresh_field('variant_items');
+	frm.refresh_field('proposals');
+	frm.refresh_field('highlights');
 
-	// The cost simulation of every variant that shows one (box "Show Cost Simulation")
+	// The cost simulation of every proposal that shows one (box "Show Cost Simulation")
 	const without_costs = [];
 	const unclassified = [];
-	for (const row of frm.doc.quotations) {
+	for (const row of frm.doc.proposals) {
 		if (!row.quotation || !row.show_cost_simulation) continue;
 		const simulation = await bnovate.ai.generate_cost_simulation(row.quotation, frm.doc.language, false);
 		if (!simulation) continue;
@@ -274,19 +274,19 @@ async function write_variants(frm) {
 		}
 		await frappe.model.set_value(row.doctype, row.name, 'cost_simulation', simulation.html);
 	}
-	frm.refresh_field('quotations');
+	frm.refresh_field('proposals');
 	if (without_costs.length) {
 		frappe.msgprint(__('No cost simulation was written for {0}: none of its lines has a Customer Expense Category.', [without_costs.join(', ')]));
 	}
 	show_unclassified(unclassified);
 
-	frappe.show_alert({ message: __('Variants generated'), indicator: 'green' }, 10);
+	frappe.show_alert({ message: __('Proposals described'), indicator: 'green' }, 10);
 	if (result.skipped.length) {
-		frappe.msgprint(__('No variant was written for {0}: none of its items has a commercial description.', [result.skipped.join(', ')]));
+		frappe.msgprint(__('No proposal was written for {0}: none of its items has a commercial description.', [result.skipped.join(', ')]));
 	}
 }
 
-// Status of a linked quotation: [label, colour]. The status comes with the form (see onload() in sales_proposal.py), or
+// Status of a linked quotation: [label, colour]. The status comes with the form (see onload() in sales_dossier.py), or
 // from the quotation that was just picked. Same labels and colours as the Quotation list (quotation_list.js of ERPNext).
 function quotation_indicator(frm, quotation) {
 	const q = ((frm.doc.__onload || {}).quotation_status || {})[quotation];
@@ -304,7 +304,7 @@ function quotation_indicator(frm, quotation) {
 	return [__(q.status), 'blue'];
 }
 
-frappe.ui.form.on('Sales Proposal Quotation', {
+frappe.ui.form.on('Sales Dossier Proposal', {
 	async quotation(frm, cdt, cdn) {
 		// A quotation was just picked: its status is not in the form yet
 		const name = locals[cdt][cdn].quotation;
@@ -316,7 +316,7 @@ frappe.ui.form.on('Sales Proposal Quotation', {
 		frm.doc.__onload = frm.doc.__onload || {};
 		frm.doc.__onload.quotation_status = frm.doc.__onload.quotation_status || {};
 		frm.doc.__onload.quotation_status[name] = resp.message;
-		frm.refresh_field('quotations');
+		frm.refresh_field('proposals');
 		await update_currency(frm);
 	},
 });
@@ -353,7 +353,7 @@ async function custom_mail_dialog(frm) {
 	let file;
 	try {
 		const resp = await frappe.call({
-			method: 'bnovate.bnovate.doctype.sales_proposal.sales_proposal_pdf.create_email_pdf',
+			method: 'bnovate.bnovate.doctype.sales_dossier.sales_dossier_pdf.create_email_pdf',
 			args: { name: frm.doc.name },
 		});
 		file = resp.message;
@@ -375,11 +375,11 @@ async function custom_mail_dialog(frm) {
 		}, 15);
 	}
 
-	const template_name = await bnovate.utils.get_setting('sales_proposal_template') || "Sales Proposal";
+	const template_name = await bnovate.utils.get_setting('sales_dossier_template') || "Sales Dossier";
 	return bnovate.utils.email_dialog(frm, template_name, {
 		attachments: [file],
 		attach_print: false,
-		subject: `${__('Sales Proposal')}: ${frm.doc.title || frm.doc.name}`,
+		subject: `${__('Sales Dossier')}: ${frm.doc.title || frm.doc.name}`,
 	});
 }
 
@@ -416,7 +416,7 @@ function appendix_title(file_name) {
 	return (file_name || '').replace(/\.pdf$/i, '');
 }
 
-frappe.ui.form.on('Sales Proposal Appendix', {
+frappe.ui.form.on('Sales Dossier Appendix', {
 	file(frm, cdt, cdn) {
 		// A file picked in the table: its name is the default title
 		const row = locals[cdt][cdn];
@@ -438,7 +438,7 @@ function show_unclassified(entries) {
 	});
 }
 
-frappe.ui.form.on('Sales Proposal Quotation', {
+frappe.ui.form.on('Sales Dossier Proposal', {
 	async calculate_cost_simulation(frm, cdt, cdn) {
 		const row = locals[cdt][cdn];
 		if (!row.quotation) {

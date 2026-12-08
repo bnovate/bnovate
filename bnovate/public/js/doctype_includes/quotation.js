@@ -17,23 +17,23 @@ frappe.ui.form.on("Quotation", {
             'label': __('Service'),
         });
         frm.dashboard.add_transactions({
-            'items': ['Sales Proposal'],
-            'label': __('Sales Proposal'),
+            'items': ['Sales Dossier'],
+            'label': __('Sales Dossier'),
         });
     },
     async dashboard_update(frm) {
-        // Sales Proposals list the quotation in a child table: count them ourselves (see dashboards.py)
+        // Sales Dossiers list the quotation in a child table: count them ourselves (see dashboards.py)
         if (frm.is_new()) return;
 
         const resp = await frappe.call({
-            method: 'bnovate.bnovate.doctype.sales_proposal.sales_proposal.get_proposals_of_quotation',
+            method: 'bnovate.bnovate.doctype.sales_dossier.sales_dossier.get_dossiers_of_quotation',
             args: { quotation: frm.doc.name },
         });
         const names = resp.message || [];
         if (!names.length) return;
 
-        frm.dashboard.set_badge_count('Sales Proposal', 0, names.length, names);
-        $(frm.dashboard.transactions_area).find('.document-link[data-doctype="Sales Proposal"] a').removeAttr('disabled');
+        frm.dashboard.set_badge_count('Sales Dossier', 0, names.length, names);
+        $(frm.dashboard.transactions_area).find('.document-link[data-doctype="Sales Dossier"] a').removeAttr('disabled');
     },
     onload(frm) {
         frm.set_query("custom_shipping_rule", () => {

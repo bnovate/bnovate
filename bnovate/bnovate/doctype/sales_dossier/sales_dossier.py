@@ -21,16 +21,16 @@ from bnovate.bnovate.utils.quotations import get_optional_amount, split_section_
 
 
 
-class SalesProposal(Document):
+class SalesDossier(Document):
     """ The documents we send to a customer to win a deal: cover page, cover letter, quotations, appendices...
 
-    The PDF is assembled by sales_proposal_pdf.py, the cover letter is written by utils/ai.py.
+    The PDF is assembled by sales_dossier_pdf.py, the cover letter is written by utils/ai.py.
     """
 
     def onload(self):
-        """ Current status of the linked quotations, for the indicator of the table. It is not stored in the proposal: it
+        """ Current status of the linked quotations, for the indicator of the table. It is not stored in the dossier: it
         changes whenever the quotation does (ordered, expired...). """
-        names = [row.quotation for row in self.quotations if row.quotation]
+        names = [row.quotation for row in self.proposals if row.quotation]
         if names:
             self.set_onload("quotation_status", {q.name: q for q in frappe.get_all(
                 "Quotation", filters={"name": ["in", names]}, fields=["name", "status", "docstatus", "valid_till"])})
@@ -41,7 +41,7 @@ class SalesProposal(Document):
 
         self.validate_quotations()
         self.validate_appendices()
-        self.currency = get_currency(self.customer, self.company, [row.quotation for row in self.quotations])
+        self.currency = get_currency(self.customer, self.company, [row.quotation for row in self.proposals])
 
     def validate_appendices(self):
         for row in self.appendices:
@@ -51,7 +51,7 @@ class SalesProposal(Document):
 
     def validate_quotations(self):
         listed = set()
-        for row in self.quotations:
+        for row in self.proposals:
             if row.quotation in listed:
                 frappe.throw(_("Row {0}: quotation {1} is listed more than once.").format(row.idx, row.quotation))
             listed.add(row.quotation)
@@ -260,18 +260,18 @@ def get_key_products(quotation):
     return products
 
 @frappe.whitelist()
-def get_proposals_of_quotation(quotation):
-    """ Names of the Sales Proposals that list this quotation, most recent first. For the dashboard of the Quotation. """
+def get_dossiers_of_quotation(quotation):
+    """ Names of the Sales Dossiers that list this quotation, most recent first. For the dashboard of the Quotation. """
     return [p.name for p in frappe.get_list(
-        "Sales Proposal",
-        filters=[["Sales Proposal Quotation", "quotation", "=", quotation]],
+        "Sales Dossier",
+        filters=[["Sales Dossier Proposal", "quotation", "=", quotation]],
         fields=["name"], order_by="modified desc", distinct=True,
     )]
 
 
 @frappe.whitelist()
 def get_currency(customer=None, company=None, quotations=None):
-    """ Currency of a proposal: that of the first of its quotations, else the default currency of the customer, else of the company.
+    """ Currency of a dossier: that of the first of its quotations, else the default currency of the customer, else of the company.
 
     It is the currency of the invoices that follow, so it picks the bank account (IBAN) that the Letter Head prints in the footer of the PDF.
     quotations: list of quotation names (or its JSON), in the order of the table.
@@ -288,9 +288,9 @@ def get_currency(customer=None, company=None, quotations=None):
 
 @frappe.whitelist()
 def get_customer_details(customer):
-    """ Defaults of a new proposal for this customer: name, language, address and contact.
+    """ Defaults of a new dossier for this customer: name, language, address and contact.
 
-    The address and the contact are picked by the helpers that ERPNext uses for a Quotation, so that a proposal and its
+    The address and the contact are picked by the helpers that ERPNext uses for a Quotation, so that a dossier and its
     quotations start from the same ones.
     """
     customer = frappe.get_doc("Customer", customer)

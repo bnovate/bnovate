@@ -1,6 +1,6 @@
 # (C) 2026, bNovate
 #
-# Helpers for the print format of the Quotation (they are exposed to Jinja in hooks.py), the cost simulation of the Sales Proposal and the
+# Helpers for the print format of the Quotation (they are exposed to Jinja in hooks.py), the cost simulation of the Sales Dossier and the
 # quotation templates API, so that they all show the same figures.
 
 import re

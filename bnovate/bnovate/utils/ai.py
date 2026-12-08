@@ -26,7 +26,7 @@ from frappe import _
 from frappe.utils import cint, fmt_money
 from frappe.utils.html_utils import sanitize_html
 
-from bnovate.bnovate.doctype.sales_proposal.sales_proposal import get_cost_groups, get_cost_tables, get_cost_titles, get_key_products, render_cost_table
+from bnovate.bnovate.doctype.sales_dossier.sales_dossier import get_cost_groups, get_cost_tables, get_cost_titles, get_key_products, render_cost_table
 
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 TIMEOUT = 90  # seconds
@@ -54,11 +54,11 @@ COVER_LETTER_OUTPUT_FORMAT = """\
 The user message is a JSON object with the keys `needs_identified`, `solution_proposed` and `benefits_expected` (notes of
 our sales team: what the customer needs, what we propose, and what the customer will gain), `language` (language of the
 letter, may be absent), `customer` (recipient: company, contact, billing address), `sender` (our company and sales
-contact), `attached_quotations` (the quotations of the proposal, may be absent), `number_of_options` (the number of
-quotations: 1 means that there is a single solution, more means that the proposal offers several options) and
+contact), `attached_quotations` (the quotations of the dossier, may be absent), `number_of_proposals` (the number of
+quotations: 1 means that there is a single solution, more means that there are several proposals) and
 `attached_appendices` (the titles of the additional documents, such as data sheets, that follow the quotations, may be absent).
-Keys that have no value are left out. The quotations and the options are on the pages that follow the letter: they are not
-appendices. A quotation can have a `variant_title`: the name of its option, that only means something when there are several.
+Keys that have no value are left out. The quotations and the proposals are on the pages that follow the letter: they are not
+appendices. A quotation can have a `proposal_title`: the name of its proposal, which only means something when there are several.
 
 Answer with a single JSON object of the form {"cover_letter": "..."} and nothing else: no markdown, no code fences, no comments.
 `cover_letter` is the body of the letter as HTML. Use only <p> for paragraphs, <br> for line breaks inside a paragraph,
@@ -66,18 +66,18 @@ Answer with a single JSON object of the form {"cover_letter": "..."} and nothing
 """
 
 
-VARIANTS_OUTPUT_FORMAT = """\
+PROPOSALS_OUTPUT_FORMAT = """\
 # Input and output format
 The user message is a JSON object with the keys `needs_identified`, `solution_proposed` and `benefits_expected` (notes of
 our sales team: what the customer needs, what we propose, and what the customer will gain), `language` (language of the
-text, may be absent), `customer` (company) and `variants`. `variants` is a list with one entry for each option of the
-proposal: {"quotation": number, "key_products": [{"item_code": ..., "item_name": ..., "description": ...}]}. The
+text, may be absent), `customer` (company) and `proposals`. `proposals` is a list with one entry for each proposal of the
+dossier: {"quotation": number, "key_products": [{"item_code": ..., "item_name": ..., "description": ...}]}. The
 descriptions of the key products are in English: use them as information, they are translated separately. Keys that
 have no value are left out.
 
 Answer with a single JSON object of the form
-{"variants": [{"quotation": "...", "products": "...", "benefits": "..."}]}
-and nothing else: no markdown, no code fences, no comments. Give one entry for each variant of the input, in the same
+{"proposals": [{"quotation": "...", "products": "...", "benefits": "..."}]}
+and nothing else: no markdown, no code fences, no comments. Give one entry for each proposal of the input, in the same
 order, with the same `quotation`. `products` and `benefits` are plain text: no HTML, no markdown.
 """
 
@@ -123,7 +123,7 @@ def get_settings():
         model=model,
         fallback_model=fallback_model if fallback_model != model else "",
         cover_letter_system_instructions=(settings.cover_letter_system_instructions or "").strip(),
-        variants_system_instructions=(settings.variants_system_instructions or "").strip(),
+        proposals_system_instructions=(settings.proposals_system_instructions or "").strip(),
         cost_simulation_system_instructions=(settings.cost_simulation_system_instructions or "").strip(),
         translation_system_instructions=(settings.translation_system_instructions or "").strip(),
     )
@@ -346,20 +346,20 @@ def _to_editor_html(value):
 
 @frappe.whitelist()
 def generate_cover_letter(doc):
-    """ Write the cover letter of a Sales Proposal from its Proposal Elements. Return the letter as HTML.
+    """ Write the cover letter of a Sales Dossier from its Dossier Elements. Return the letter as HTML.
 
     Args:
-        doc (dict): the Sales Proposal, as in the form (it may have unsaved changes). Used: needs_identified,
+        doc (dict): the Sales Dossier, as in the form (it may have unsaved changes). Used: needs_identified,
             solution_proposed, benefits_expected, language, customer_name, contact_person, contact_display,
             customer_address, address_display, company, sales_contact, sales_contact_name, and the quotations of the
             Linked Quotations table, and the titles of the Appendices table.
     """
-    frappe.has_permission("Sales Proposal", "read", throw=True)
+    frappe.has_permission("Sales Dossier", "read", throw=True)
     doc = frappe._dict(_from_client(doc))
 
     elements = {key: (doc.get(key) or "").strip() for key in ("needs_identified", "solution_proposed", "benefits_expected")}
     if not any(elements.values()):
-        frappe.throw(_("Please fill in the Proposal Elements first."))
+        frappe.throw(_("Please fill in the Dossier Elements first."))
 
     settings = get_settings()
 
@@ -367,7 +367,7 @@ def generate_cover_letter(doc):
     salutation = frappe.db.get_value("Contact", doc.contact_person, "salutation") if doc.contact_person else None
 
     attached_quotations = []
-    for row in doc.get("quotations") or []:
+    for row in doc.get("proposals") or []:
         name = row.get("quotation")
         if name and frappe.db.exists("Quotation", name) and frappe.has_permission("Quotation", "read", doc=name):
             items = frappe.get_all(
@@ -379,7 +379,7 @@ def generate_cover_letter(doc):
             attached_quotations.append({
                 "number": name,
                 "title": frappe.db.get_value("Quotation", name, "title"),
-                "variant_title": (row.get("variant_title") or "").strip(),
+                "proposal_title": (row.get("proposal_title") or "").strip(),
                 "items": [{"item_code": item.item_code, "item_name": item.item_name} for item in items],
             })
 
@@ -404,7 +404,7 @@ def generate_cover_letter(doc):
             "sales_contact_email": doc.sales_contact,
         },
         attached_quotations=attached_quotations,
-        number_of_options=len(attached_quotations),
+        number_of_proposals=len(attached_quotations),
         attached_appendices=appendices,
     ))
 
@@ -418,66 +418,66 @@ def generate_cover_letter(doc):
 
 
 @frappe.whitelist()
-def generate_variants(doc):
-    """ Describe the variants of a Sales Proposal: one for each linked quotation that has key products. For each:
+def describe_proposals(doc):
+    """ Describe the proposals of a Sales Dossier: one for each linked quotation that has key products. For each:
     a paragraph on the products, a paragraph on the benefits, written by the model, and the description of each
-    key product, which is the commercial description of the item master translated into the language of the proposal.
+    key product, which is the commercial description of the item master translated into the language of the dossier.
 
     Args:
-        doc (dict): the Sales Proposal, as in the form (it may have unsaved changes). Used: needs_identified,
+        doc (dict): the Sales Dossier, as in the form (it may have unsaved changes). Used: needs_identified,
             solution_proposed, benefits_expected, language, customer_name, and the quotations of the Linked Quotations table.
 
-    Return {"variants": [{"quotation", "intro", "benefits", "items": [{"item_code", "item_name", "description"}]}],
+    Return {"proposals": [{"quotation", "intro", "benefits", "items": [{"item_code", "item_name", "description"}]}],
     "skipped": [quotations without key products]}.
     """
-    frappe.has_permission("Sales Proposal", "read", throw=True)
+    frappe.has_permission("Sales Dossier", "read", throw=True)
     doc = frappe._dict(_from_client(doc))
 
     elements = {key: (doc.get(key) or "").strip() for key in ("needs_identified", "solution_proposed", "benefits_expected")}
     if not any(elements.values()):
-        frappe.throw(_("Please fill in the Proposal Elements first."))
+        frappe.throw(_("Please fill in the Dossier Elements first."))
 
     settings = get_settings()
 
-    variants, skipped = [], []
-    for row in doc.get("quotations") or []:
+    proposals, skipped = [], []
+    for row in doc.get("proposals") or []:
         name = row.get("quotation")
-        if not name or name in [v["quotation"] for v in variants] or not frappe.db.exists("Quotation", name) \
+        if not name or name in [v["quotation"] for v in proposals] or not frappe.db.exists("Quotation", name) \
                 or not frappe.has_permission("Quotation", "read", doc=name):
             continue
         products = get_key_products(name)
         if products:
-            variants.append({"quotation": name, "key_products": products})
+            proposals.append({"quotation": name, "key_products": products})
         else:
             skipped.append(name)
 
-    if not variants:
+    if not proposals:
         frappe.throw(_("None of the linked quotations has an item with a commercial description."))
 
-    payload = _compact(dict(elements, language=doc.language, customer={"company": doc.customer_name}, variants=[
+    payload = _compact(dict(elements, language=doc.language, customer={"company": doc.customer_name}, proposals=[
         {"quotation": v["quotation"], "key_products": [
             {"item_code": p.item_code, "item_name": p.item_name, "description": p.description} for p in v["key_products"]]}
-        for v in variants
+        for v in proposals
     ]))
 
-    answer = generate_json(settings.variants_system_instructions, VARIANTS_OUTPUT_FORMAT, payload, product_knowledge=True)
+    answer = generate_json(settings.proposals_system_instructions, PROPOSALS_OUTPUT_FORMAT, payload, product_knowledge=True)
 
     answered = {}
-    if isinstance(answer, dict) and isinstance(answer.get("variants"), list):
-        answered = {a.get("quotation"): a for a in answer["variants"] if isinstance(a, dict)}
+    if isinstance(answer, dict) and isinstance(answer.get("proposals"), list):
+        answered = {a.get("quotation"): a for a in answer["proposals"] if isinstance(a, dict)}
 
     def text(value):
         return value.strip() if isinstance(value, str) else ""
 
     result = []
-    for variant in variants:
-        a = answered.get(variant["quotation"])
+    for proposal in proposals:
+        a = answered.get(proposal["quotation"])
         if not a or not (text(a.get("products")) and text(a.get("benefits"))):
-            frappe.log_error(json.dumps(answer, ensure_ascii=False, indent=1), "Gemini variants do not match the expected format")
-            frappe.throw(_("Gemini did not return the variants in the expected format. Please try again."))
+            frappe.log_error(json.dumps(answer, ensure_ascii=False, indent=1), "Gemini proposals do not match the expected format")
+            frappe.throw(_("Gemini did not return the proposals in the expected format. Please try again."))
 
         result.append({
-            "quotation": variant["quotation"],
+            "quotation": proposal["quotation"],
             "intro": text(a["products"]),
             "benefits": text(a["benefits"]),
             "items": [
@@ -487,20 +487,20 @@ def generate_variants(doc):
                     "description": p.description,
                     "image": p.image,
                 }
-                for p in variant["key_products"]
+                for p in proposal["key_products"]
             ],
         })
 
     # The descriptions come from the item masters, in English: translate them as they are.
     language = (doc.language or "").strip()
     if language and language.lower() != "en":
-        descriptions = {p.item_code: p.description for v in variants for p in v["key_products"]}
+        descriptions = {p.item_code: p.description for v in proposals for p in v["key_products"]}
         translated = translate(descriptions, language)
-        for variant in result:
-            for item in variant["items"]:
+        for proposal in result:
+            for item in proposal["items"]:
                 item["description"] = translated[item["item_code"]]
 
-    return {"variants": result, "skipped": skipped}
+    return {"proposals": result, "skipped": skipped}
 
 
 @frappe.whitelist()

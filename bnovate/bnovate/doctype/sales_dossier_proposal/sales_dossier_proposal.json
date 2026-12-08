@@ -5,14 +5,14 @@
  "engine": "InnoDB",
  "field_order": [
   "quotation",
-  "variant_title",
+  "proposal_title",
   "title",
   "transaction_date",
   "currency",
   "grand_total",
-  "variant_section",
-  "variant_intro",
-  "variant_benefits",
+  "proposal_section",
+  "proposal_intro",
+  "proposal_benefits",
   "show_cost_simulation",
   "calculate_cost_simulation",
   "cost_simulation"
@@ -29,13 +29,13 @@
   },
   {
    "columns": 3,
-   "description": "Name of this option in the proposal, without \"Variant 1:\".",
+   "description": "Name of this proposal in the dossier, without \"Proposal 1:\".",
    "fetch_from": "quotation.title",
    "fetch_if_empty": 1,
-   "fieldname": "variant_title",
+   "fieldname": "proposal_title",
    "fieldtype": "Data",
    "in_list_view": 1,
-   "label": "Variant Title"
+   "label": "Proposal Title"
   },
   {
    "fetch_from": "quotation.title",
@@ -73,25 +73,25 @@
    "read_only": 1
   },
   {
-   "fieldname": "variant_section",
+   "fieldname": "proposal_section",
    "fieldtype": "Section Break",
-   "label": "Variant Description"
+   "label": "Proposal Description"
   },
   {
-   "description": "One paragraph on the products of this variant.",
-   "fieldname": "variant_intro",
+   "description": "One paragraph on the products of this proposal.",
+   "fieldname": "proposal_intro",
    "fieldtype": "Text",
    "label": "Products"
   },
   {
-   "description": "One paragraph on what the customer gains with this variant.",
-   "fieldname": "variant_benefits",
+   "description": "One paragraph on what the customer gains with this proposal.",
+   "fieldname": "proposal_benefits",
    "fieldtype": "Text",
    "label": "Benefits"
   },
   {
    "default": "1",
-   "description": "When unchecked, Generate Variants does not write the cost table of this variant.",
+   "description": "When unchecked, Describe Proposals does not write the cost table of this proposal.",
    "fieldname": "show_cost_simulation",
    "fieldtype": "Check",
    "label": "Show Cost Simulation"
@@ -109,10 +109,10 @@
   }
  ],
  "istable": 1,
- "modified": "2026-12-07 17:24:09.555694",
+ "modified": "2026-12-08 15:00:00.000000",
  "modified_by": "Administrator",
  "module": "bNovate",
- "name": "Sales Proposal Quotation",
+ "name": "Sales Dossier Proposal",
  "owner": "Administrator",
  "permissions": [],
  "sort_field": "modified",

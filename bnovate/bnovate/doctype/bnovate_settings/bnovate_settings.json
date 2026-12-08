@@ -13,7 +13,7 @@
   "dn_template",
   "sinv_template",
   "payment_reminder_template",
-  "sales_proposal_template",
+  "sales_dossier_template",
   "production_settings",
   "qc_workstation",
   "api_credentials_section",
@@ -52,7 +52,7 @@
   "product_knowledge",
   "ai_instructions_section",
   "cover_letter_system_instructions",
-  "variants_system_instructions",
+  "proposals_system_instructions",
   "column_break_50",
   "cost_simulation_system_instructions"
  ],
@@ -120,9 +120,9 @@
    "options": "Email Template"
   },
   {
-   "fieldname": "sales_proposal_template",
+   "fieldname": "sales_dossier_template",
    "fieldtype": "Link",
-   "label": "Sales Proposal Email Template",
+   "label": "Sales Dossier Email Template",
    "options": "Email Template"
   },
   {
@@ -292,9 +292,9 @@
    "label": "Cover Letter System Instructions"
   },
   {
-   "fieldname": "variants_system_instructions",
+   "fieldname": "proposals_system_instructions",
    "fieldtype": "Long Text",
-   "label": "Variants System Instructions"
+   "label": "Proposals System Instructions"
   },
   {
    "fieldname": "cost_simulation_system_instructions",
@@ -318,7 +318,7 @@
    "label": "Glossary"
   },
   {
-   "description": "Appended to the system instructions of the cover letter and the variants, which write about the products (not to the translations), and given to agents by the tool get_product_knowledge.",
+   "description": "Appended to the system instructions of the cover letter and the proposals, which write about the products (not to the translations), and given to agents by the tool get_product_knowledge.",
    "fieldname": "product_knowledge_section",
    "fieldtype": "Section Break",
    "label": "AI Product Knowledge"
@@ -338,7 +338,7 @@
   }
  ],
  "issingle": 1,
- "modified": "2026-12-08 13:29:26.139086",
+ "modified": "2026-12-08 15:00:00.000000",
  "modified_by": "Administrator",
  "module": "bNovate",
  "name": "bNovate Settings",

@@ -4,7 +4,7 @@
  *
  *   const translations = await bnovate.ai.translate(['Hello', 'World'], 'de');
  *   const letter = await bnovate.ai.generate_cover_letter(frm.doc);
- *   const { variants, skipped } = await bnovate.ai.generate_variants(frm.doc);
+ *   const { proposals, skipped } = await bnovate.ai.describe_proposals(frm.doc);
  *
  ****************************************************/
 
@@ -42,15 +42,15 @@ bnovate.ai.translate = function (texts, target_lang, source_lang = 'en') {
     return bnovate.ai.call('translate', { texts, target_lang, source_lang }, __('Translating...'));
 }
 
-// Return the HTML of the cover letter of a Sales Proposal. Works on the form's current values, saved or not.
+// Return the HTML of the cover letter of a Sales Dossier. Works on the form's current values, saved or not.
 // The whole document is sent: the server only reads the fields it needs (see utils/ai.py).
 bnovate.ai.generate_cover_letter = function (doc) {
     return bnovate.ai.call('generate_cover_letter', { doc }, __('Writing the cover letter...'));
 }
 
-// Describe the variants (the linked quotations) of a Sales Proposal: {variants: [...], skipped: [...]}.
-bnovate.ai.generate_variants = function (doc) {
-    return bnovate.ai.call('generate_variants', { doc }, __('Describing the variants...'));
+// Describe the proposals (the linked quotations) of a Sales Dossier: {proposals: [...], skipped: [...]}.
+bnovate.ai.describe_proposals = function (doc) {
+    return bnovate.ai.call('describe_proposals', { doc }, __('Describing the proposals...'));
 }
 
 // Cost simulation of a quotation (summary and operating expenses, as quoted): {html, unclassified: [...]}.

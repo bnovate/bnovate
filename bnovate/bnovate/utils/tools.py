@@ -13,7 +13,7 @@ and instructions (field "Template Instructions": how to adapt it when it is used
     GET /api/method/bnovate.bnovate.utils.tools.list_templates?doctype=Quotation&tag=Template&query=repair
 
 get_product_knowledge: the text that tells what the products are, what goes with what, and when to recommend them (bNovate Settings, "Product Knowledge").
-The cover letter and the variants of a Sales Proposal are written with the same text.
+The cover letter and the proposals of a Sales Dossier are written with the same text.
 
     GET /api/method/bnovate.bnovate.utils.tools.get_product_knowledge
 """

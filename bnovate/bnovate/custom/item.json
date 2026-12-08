@@ -862,7 +862,7 @@
    "creation": "2026-11-18 14:00:00.000000",
    "default": null,
    "depends_on": null,
-   "description": "For the website, sales proposals, etc. Insist on the features of the product.",
+   "description": "For the website, proposals, etc. Insist on the features of the product.",
    "docstatus": 0,
    "dt": "Item",
    "fetch_from": null,

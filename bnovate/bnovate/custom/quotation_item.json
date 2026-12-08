@@ -279,7 +279,7 @@
    "creation": "2026-11-20 11:00:00.000000",
    "default": null,
    "depends_on": null,
-   "description": "For cost estimates in Sales Proposals",
+   "description": "For cost estimates in Sales Dossiers",
    "docstatus": 0,
    "dt": "Quotation Item",
    "fetch_from": "item_code.customer_expense_category",

@@ -569,100 +569,99 @@ apps/bnovate/bnovate/bnovate/utils/ai.py,Gemini did not return valid JSON. Pleas
 apps/bnovate/bnovate/bnovate/utils/ai.py,The translation does not have the same structure as the original. Please try again.,La traduction n'a pas la même structure que l'original. Veuillez réessayer.
 apps/bnovate/bnovate/config/bnovate.py,"Cover page, cover letter and quotations for a customer","Page de garde, lettre d'accompagnement et devis pour un client"
 apps/bnovate/bnovate/config/bnovate.py,Sales,Ventes
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.json,Sales Proposal,Dossier commercial
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.json,Sales Proposal Quotation,Devis du dossier commercial
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.json,Proposal Elements,Éléments du dossier
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.json,These notes are what the AI uses to write the cover letter.,L'IA s'appuie sur ces notes pour rédiger la lettre d'accompagnement.
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.json,Needs Identified,Besoins identifiés
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.json,What is the customer trying to achieve or solve?,Que cherche à réaliser ou à résoudre le client ?
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.json,Solution Proposed,Solution proposée
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.json,Which products and services do we offer for it?,Quels produits et services proposons-nous ?
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.json,Benefits Expected,Bénéfices attendus
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.json,What will the customer gain?,Qu'est-ce que le client y gagne ?
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.json,Cover Letter,Lettre d'accompagnement
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.json,Letter,Lettre
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.json,"Written by the AI from the Proposal Elements when you click Generate, and yours to edit.","Rédigée par l'IA à partir des éléments du dossier lorsque vous cliquez sur Générer, et modifiable par vos soins."
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.json,Linked Quotations,Devis associés
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.json,Printed on the cover page. Defaults to the customer name.,"Imprimé sur la page de garde. Par défaut, le nom du client."
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.json,Language of the cover and of the printed documents. Defaults to the language of the customer.,"Langue de la page de garde et des documents imprimés. Par défaut, la langue du client."
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.js,Download PDF,Télécharger le PDF
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.js,Preparing PDF...,Préparation du PDF...
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.js,Write the cover letter from the Proposal Elements with the AI,Faire rédiger la lettre d'accompagnement par l'IA à partir des éléments du dossier
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.js,Generate,Générer
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.js,Cover letter generated,Lettre d'accompagnement générée
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.js,Undo,Annuler
+apps/bnovate/bnovate/bnovate/doctype/sales_dossier/sales_dossier.json,Sales Dossier,Dossier commercial
+apps/bnovate/bnovate/bnovate/doctype/sales_dossier/sales_dossier.json,Sales Dossier Proposal,Proposition du dossier commercial
+apps/bnovate/bnovate/bnovate/doctype/sales_dossier/sales_dossier.json,Dossier Elements,Éléments du dossier
+apps/bnovate/bnovate/bnovate/doctype/sales_dossier/sales_dossier.json,These notes are what the AI uses to write the cover letter.,L'IA s'appuie sur ces notes pour rédiger la lettre d'accompagnement.
+apps/bnovate/bnovate/bnovate/doctype/sales_dossier/sales_dossier.json,Needs Identified,Besoins identifiés
+apps/bnovate/bnovate/bnovate/doctype/sales_dossier/sales_dossier.json,What is the customer trying to achieve or solve?,Que cherche à réaliser ou à résoudre le client ?
+apps/bnovate/bnovate/bnovate/doctype/sales_dossier/sales_dossier.json,Solution Proposed,Solution proposée
+apps/bnovate/bnovate/bnovate/doctype/sales_dossier/sales_dossier.json,Which products and services do we offer for it?,Quels produits et services proposons-nous ?
+apps/bnovate/bnovate/bnovate/doctype/sales_dossier/sales_dossier.json,Benefits Expected,Bénéfices attendus
+apps/bnovate/bnovate/bnovate/doctype/sales_dossier/sales_dossier.json,What will the customer gain?,Qu'est-ce que le client y gagne ?
+apps/bnovate/bnovate/bnovate/doctype/sales_dossier/sales_dossier.json,Cover Letter,Lettre d'accompagnement
+apps/bnovate/bnovate/bnovate/doctype/sales_dossier/sales_dossier.json,Letter,Lettre
+apps/bnovate/bnovate/bnovate/doctype/sales_dossier/sales_dossier.json,"Written by the AI from the Dossier Elements when you click Generate, and yours to edit.","Rédigée par l'IA à partir des éléments du dossier lorsque vous cliquez sur Générer, et modifiable par vos soins."
+apps/bnovate/bnovate/bnovate/doctype/sales_dossier/sales_dossier.json,Proposals,Propositions
+apps/bnovate/bnovate/bnovate/doctype/sales_dossier/sales_dossier.json,Printed on the cover page. Defaults to the customer name.,"Imprimé sur la page de garde. Par défaut, le nom du client."
+apps/bnovate/bnovate/bnovate/doctype/sales_dossier/sales_dossier.json,Language of the cover and of the printed documents. Defaults to the language of the customer.,"Langue de la page de garde et des documents imprimés. Par défaut, la langue du client."
+apps/bnovate/bnovate/bnovate/doctype/sales_dossier/sales_dossier.js,Download PDF,Télécharger le PDF
+apps/bnovate/bnovate/bnovate/doctype/sales_dossier/sales_dossier.js,Preparing PDF...,Préparation du PDF...
+apps/bnovate/bnovate/bnovate/doctype/sales_dossier/sales_dossier.js,Write the cover letter from the Dossier Elements with the AI,Faire rédiger la lettre d'accompagnement par l'IA à partir des éléments du dossier
+apps/bnovate/bnovate/bnovate/doctype/sales_dossier/sales_dossier.js,Generate,Générer
+apps/bnovate/bnovate/bnovate/doctype/sales_dossier/sales_dossier.js,Cover letter generated,Lettre d'accompagnement générée
+apps/bnovate/bnovate/bnovate/doctype/sales_dossier/sales_dossier.js,Undo,Annuler
 apps/bnovate/bnovate/public/js/ai.js,Writing the cover letter...,Rédaction de la lettre d'accompagnement...
-apps/bnovate/bnovate/bnovate/utils/ai.py,Please fill in the Proposal Elements first.,Veuillez d'abord remplir les éléments du dossier.
+apps/bnovate/bnovate/bnovate/utils/ai.py,Please fill in the Dossier Elements first.,Veuillez d'abord remplir les éléments du dossier.
 apps/bnovate/bnovate/bnovate/utils/ai.py,Gemini did not return the cover letter in the expected format. Please try again.,Gemini n'a pas renvoyé la lettre au format attendu. Veuillez réessayer.
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.py,Row {0}: quotation {1} is listed more than once.,Ligne {0} : le devis {1} figure plusieurs fois.
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.py,Row {0}: quotation {1} is cancelled.,Ligne {0} : le devis {1} est annulé.
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal_pdf.py,Appendix,Annexes
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal_pdf.py,The attached file {0} could not be read as a PDF.,Le fichier joint {0} n'a pas pu être lu comme PDF.
+apps/bnovate/bnovate/bnovate/doctype/sales_dossier/sales_dossier.py,Row {0}: quotation {1} is listed more than once.,Ligne {0} : le devis {1} figure plusieurs fois.
+apps/bnovate/bnovate/bnovate/doctype/sales_dossier/sales_dossier.py,Row {0}: quotation {1} is cancelled.,Ligne {0} : le devis {1} est annulé.
+apps/bnovate/bnovate/bnovate/doctype/sales_dossier/sales_dossier_pdf.py,Appendix,Annexes
+apps/bnovate/bnovate/bnovate/doctype/sales_dossier/sales_dossier_pdf.py,The attached file {0} could not be read as a PDF.,Le fichier joint {0} n'a pas pu être lu comme PDF.
 apps/bnovate/bnovate/bnovate/doctype/bnovate_settings/bnovate_settings.json,AI Glossary,Glossaire IA
 apps/bnovate/bnovate/bnovate/doctype/bnovate_settings/bnovate_settings.json,Glossary,Glossaire
-apps/bnovate/bnovate/bnovate/print_format/sales_proposal/sales_proposal.json,Offer {0}: {1},Offre {0} : {1}
-apps/bnovate/bnovate/bnovate/print_format/sales_proposal/sales_proposal.json,Variant {0},Variante {0}
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal_quotation/sales_proposal_quotation.json,Variant Title,Titre de la variante
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal_quotation/sales_proposal_quotation.json,Variant Description,Description de la variante
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal_quotation/sales_proposal_quotation.json,Products,Produits
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal_quotation/sales_proposal_quotation.json,Benefits,Avantages
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal_variant_item/sales_proposal_variant_item.json,Item Name,Nom de l'article
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.json,Variant Products,Produits des variantes
+apps/bnovate/bnovate/bnovate/print_format/sales_dossier/sales_dossier.json,Proposal {0}: {1},Proposition {0} : {1}
+apps/bnovate/bnovate/bnovate/doctype/sales_dossier_proposal/sales_dossier_proposal.json,Proposal Title,Titre de la proposition
+apps/bnovate/bnovate/bnovate/doctype/sales_dossier_proposal/sales_dossier_proposal.json,Proposal Description,Description de la proposition
+apps/bnovate/bnovate/bnovate/doctype/sales_dossier_proposal/sales_dossier_proposal.json,Products,Produits
+apps/bnovate/bnovate/bnovate/doctype/sales_dossier_proposal/sales_dossier_proposal.json,Benefits,Avantages
+apps/bnovate/bnovate/bnovate/doctype/sales_dossier_highlight/sales_dossier_highlight.json,Item Name,Nom de l'article
+apps/bnovate/bnovate/bnovate/doctype/sales_dossier/sales_dossier.json,Highlights,Points forts
 apps/bnovate/bnovate/bnovate/custom/item.json,Commercial Description,Description commerciale
-apps/bnovate/bnovate/bnovate/doctype/bnovate_settings/bnovate_settings.json,Variants System Instructions,Instructions système des variantes
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.js,Generate Variants,Générer les variantes
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.js,Please add the quotations first.,Veuillez d'abord ajouter les devis.
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.js,Variants generated,Variantes générées
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.js,No variant was written for {0}: none of its items has a commercial description.,Aucune variante n'a été écrite pour {0} : aucun de ses articles n'a de description commerciale.
+apps/bnovate/bnovate/bnovate/doctype/bnovate_settings/bnovate_settings.json,Proposals System Instructions,Instructions système des propositions
+apps/bnovate/bnovate/bnovate/doctype/sales_dossier/sales_dossier.js,Describe Proposals,Décrire les propositions
+apps/bnovate/bnovate/bnovate/doctype/sales_dossier/sales_dossier.js,Please add the quotations first.,Veuillez d'abord ajouter les devis.
+apps/bnovate/bnovate/bnovate/doctype/sales_dossier/sales_dossier.js,Proposals described,Propositions décrites
+apps/bnovate/bnovate/bnovate/doctype/sales_dossier/sales_dossier.js,No proposal was written for {0}: none of its items has a commercial description.,Aucune proposition n'a été écrite pour {0} : aucun de ses articles n'a de description commerciale.
 apps/bnovate/bnovate/bnovate/utils/ai.py,None of the linked quotations has an item with a commercial description.,Aucun des devis liés ne contient d'article avec une description commerciale.
-apps/bnovate/bnovate/bnovate/utils/ai.py,Gemini did not return the variants in the expected format. Please try again.,Gemini n'a pas renvoyé les variantes au format attendu. Veuillez réessayer.
-apps/bnovate/bnovate/public/js/ai.js,Describing the variants...,Description des variantes...
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.json,Generate Letter,Générer la lettre
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.json,Opportunity Link,Lien de l'opportunité
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.json,"If a Salesforce opportunity is related to this proposal, link it here.","Si une opportunité Salesforce est liée à ce dossier, indiquez son lien ici."
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.js,Clickable link:,Lien cliquable :
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal_pdf.py,Preparing PDF,Préparation du PDF
-apps/bnovate/bnovate/bnovate/doctype/bnovate_settings/bnovate_settings.json,Sales Proposal Email Template,Modèle d'e-mail du dossier commercial
-apps/bnovate/bnovate/bnovate/doctype/bnovate_settings/bnovate_settings.json,Subject and text of the email that sends a Sales Proposal. Edit the template itself in Email Template: it is data of the site and is never overwritten by an update.,"Objet et texte de l'e-mail qui envoie un dossier commercial. Le modèle lui-même se modifie dans Modèle d'e-mail : c'est une donnée du site, jamais écrasée par une mise à jour."
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.js,The PDF is {0} MB. Many mail servers refuse emails of that size.,Le PDF fait {0} Mo. De nombreux serveurs de messagerie refusent les e-mails de cette taille.
+apps/bnovate/bnovate/bnovate/utils/ai.py,Gemini did not return the proposals in the expected format. Please try again.,Gemini n'a pas renvoyé les propositions au format attendu. Veuillez réessayer.
+apps/bnovate/bnovate/public/js/ai.js,Describing the proposals...,Description des propositions...
+apps/bnovate/bnovate/bnovate/doctype/sales_dossier/sales_dossier.json,Generate Letter,Générer la lettre
+apps/bnovate/bnovate/bnovate/doctype/sales_dossier/sales_dossier.json,Opportunity Link,Lien de l'opportunité
+apps/bnovate/bnovate/bnovate/doctype/sales_dossier/sales_dossier.json,"If a Salesforce opportunity is related to this dossier, link it here.","Si une opportunité Salesforce est liée à ce dossier, indiquez son lien ici."
+apps/bnovate/bnovate/bnovate/doctype/sales_dossier/sales_dossier.js,Clickable link:,Lien cliquable :
+apps/bnovate/bnovate/bnovate/doctype/sales_dossier/sales_dossier_pdf.py,Preparing PDF,Préparation du PDF
+apps/bnovate/bnovate/bnovate/doctype/bnovate_settings/bnovate_settings.json,Sales Dossier Email Template,Modèle d'e-mail du dossier commercial
+apps/bnovate/bnovate/bnovate/doctype/bnovate_settings/bnovate_settings.json,Subject and text of the email that sends a Sales Dossier. Edit the template itself in Email Template: it is data of the site and is never overwritten by an update.,"Objet et texte de l'e-mail qui envoie un dossier commercial. Le modèle lui-même se modifie dans Modèle d'e-mail : c'est une donnée du site, jamais écrasée par une mise à jour."
+apps/bnovate/bnovate/bnovate/doctype/sales_dossier/sales_dossier.js,The PDF is {0} MB. Many mail servers refuse emails of that size.,Le PDF fait {0} Mo. De nombreux serveurs de messagerie refusent les e-mails de cette taille.
 apps/bnovate/bnovate/templates/letter_head_footer,GBP payments,Paiements GBP
 apps/bnovate/bnovate/templates/letter_head_footer,USD payments,Paiements USD
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.json,Appendices,Annexes
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.json,"PDFs added at the end of the proposal, after the quotations, in this order. Files dropped on this form are added here.","PDF ajoutés à la fin du dossier, après les devis, dans cet ordre. Les fichiers déposés sur ce formulaire sont ajoutés ici."
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal_appendix/sales_proposal_appendix.json,PDF,PDF
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal_appendix/sales_proposal_appendix.json,Listed in the cover letter. Defaults to the name of the file.,"Cité dans la lettre. Par défaut, le nom du fichier."
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.js,Added to the appendices: {0},Ajouté aux annexes : {0}
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.py,Row {0}: the appendix must be a PDF file.,Ligne {0} : l'annexe doit être un fichier PDF.
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal_pdf.py,The appendix {0} could not be read as a PDF.,L'annexe {0} n'a pas pu être lue comme PDF.
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal_pdf.py,Your contact,Votre contact
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.js,The PDF could not be made.,Le PDF n'a pas pu être créé.
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.js,"Cover page, cover letter, quotations and appendices in one PDF","Page de garde, lettre d'accompagnement, devis et annexes dans un seul PDF"
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.js,Error,Erreur
+apps/bnovate/bnovate/bnovate/doctype/sales_dossier/sales_dossier.json,Appendices,Annexes
+apps/bnovate/bnovate/bnovate/doctype/sales_dossier/sales_dossier.json,"PDFs added at the end of the dossier, after the quotations, in this order. Files dropped on this form are added here.","PDF ajoutés à la fin du dossier, après les devis, dans cet ordre. Les fichiers déposés sur ce formulaire sont ajoutés ici."
+apps/bnovate/bnovate/bnovate/doctype/sales_dossier_appendix/sales_dossier_appendix.json,PDF,PDF
+apps/bnovate/bnovate/bnovate/doctype/sales_dossier_appendix/sales_dossier_appendix.json,Listed in the cover letter. Defaults to the name of the file.,"Cité dans la lettre. Par défaut, le nom du fichier."
+apps/bnovate/bnovate/bnovate/doctype/sales_dossier/sales_dossier.js,Added to the appendices: {0},Ajouté aux annexes : {0}
+apps/bnovate/bnovate/bnovate/doctype/sales_dossier/sales_dossier.py,Row {0}: the appendix must be a PDF file.,Ligne {0} : l'annexe doit être un fichier PDF.
+apps/bnovate/bnovate/bnovate/doctype/sales_dossier/sales_dossier_pdf.py,The appendix {0} could not be read as a PDF.,L'annexe {0} n'a pas pu être lue comme PDF.
+apps/bnovate/bnovate/bnovate/doctype/sales_dossier/sales_dossier_pdf.py,Your contact,Votre contact
+apps/bnovate/bnovate/bnovate/doctype/sales_dossier/sales_dossier.js,The PDF could not be made.,Le PDF n'a pas pu être créé.
+apps/bnovate/bnovate/bnovate/doctype/sales_dossier/sales_dossier.js,"Cover page, cover letter, quotations and appendices in one PDF","Page de garde, lettre d'accompagnement, devis et annexes dans un seul PDF"
+apps/bnovate/bnovate/bnovate/doctype/sales_dossier/sales_dossier.js,Error,Erreur
 apps/bnovate/bnovate/bnovate/custom/item.json,Customer Expense Category,Catégorie de dépense du client
 apps/bnovate/bnovate/bnovate/custom/item.json,Used for cost estimations,Utilisé pour les estimations de coûts
-apps/bnovate/bnovate/bnovate/custom/quotation_item.json,For cost estimates in Sales Proposals,Pour les estimations de coûts des dossiers commerciaux
+apps/bnovate/bnovate/bnovate/custom/quotation_item.json,For cost estimates in Sales Dossiers,Pour les estimations de coûts des dossiers commerciaux
 apps/bnovate/bnovate/bnovate/custom/item.json,Ignore,Ignorer
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.py,Amount,Montant
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.py,Initial purchase according to {0},Achat initial selon {0}
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.py,OPEX simulation based on forecasted needs,Simulation des OPEX
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.py,Total,Total
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.py,"Amounts are as quoted, before taxes.","Montants tels que devisés, hors taxes."
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal_quotation/sales_proposal_quotation.json,Calculate,Calculer
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal_quotation/sales_proposal_quotation.json,Cost Simulation,Simulation des coûts
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal_quotation/sales_proposal_quotation.json,"Sums the lines of the quotation by section and expense category, and has the AI write the table.","Additionne les lignes du devis par section et par catégorie de dépense, et fait rédiger le tableau par l'IA."
+apps/bnovate/bnovate/bnovate/doctype/sales_dossier/sales_dossier.py,Amount,Montant
+apps/bnovate/bnovate/bnovate/doctype/sales_dossier/sales_dossier.py,Initial purchase according to {0},Achat initial selon {0}
+apps/bnovate/bnovate/bnovate/doctype/sales_dossier/sales_dossier.py,OPEX simulation based on forecasted needs,Simulation des OPEX
+apps/bnovate/bnovate/bnovate/doctype/sales_dossier/sales_dossier.py,Total,Total
+apps/bnovate/bnovate/bnovate/doctype/sales_dossier/sales_dossier.py,"Amounts are as quoted, before taxes.","Montants tels que devisés, hors taxes."
+apps/bnovate/bnovate/bnovate/doctype/sales_dossier_proposal/sales_dossier_proposal.json,Calculate,Calculer
+apps/bnovate/bnovate/bnovate/doctype/sales_dossier_proposal/sales_dossier_proposal.json,Cost Simulation,Simulation des coûts
+apps/bnovate/bnovate/bnovate/doctype/sales_dossier_proposal/sales_dossier_proposal.json,"Sums the lines of the quotation by section and expense category, and has the AI write the table.","Additionne les lignes du devis par section et par catégorie de dépense, et fait rédiger le tableau par l'IA."
 apps/bnovate/bnovate/bnovate/doctype/bnovate_settings/bnovate_settings.json,Cost Simulation System Instructions,Instructions système de la simulation des coûts
 apps/bnovate/bnovate/bnovate/utils/ai.py,None of the lines of the quotation has a Customer Expense Category (CAPEX or OPEX).,Aucune ligne du devis n'a de catégorie de dépense du client (CAPEX ou OPEX).
 apps/bnovate/bnovate/public/js/ai.js,Calculating the cost simulation...,Calcul de la simulation des coûts...
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.js,Please pick a quotation first.,Veuillez d'abord choisir un devis.
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.js,Lines without an expense category,Lignes sans catégorie de dépense
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.js,"These lines are not in the table, they have no Customer Expense Category:","Ces lignes ne figurent pas dans le tableau, elles n'ont pas de catégorie de dépense du client :"
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.js,No cost simulation was written for {0}: none of its lines has a Customer Expense Category.,Aucune simulation des coûts n'a été écrite pour {0} : aucune de ses lignes n'a de catégorie de dépense du client.
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.json,"Writes the two paragraphs of each variant, fills in its products, and calculates its cost simulation.","Rédige les deux paragraphes de chaque variante, remplit ses produits et calcule sa simulation des coûts."
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.json,"From the first linked quotation, else from the customer.","Celle du premier devis lié, sinon celle du client."
+apps/bnovate/bnovate/bnovate/doctype/sales_dossier/sales_dossier.js,Please pick a quotation first.,Veuillez d'abord choisir un devis.
+apps/bnovate/bnovate/bnovate/doctype/sales_dossier/sales_dossier.js,Lines without an expense category,Lignes sans catégorie de dépense
+apps/bnovate/bnovate/bnovate/doctype/sales_dossier/sales_dossier.js,"These lines are not in the table, they have no Customer Expense Category:","Ces lignes ne figurent pas dans le tableau, elles n'ont pas de catégorie de dépense du client :"
+apps/bnovate/bnovate/bnovate/doctype/sales_dossier/sales_dossier.js,No cost simulation was written for {0}: none of its lines has a Customer Expense Category.,Aucune simulation des coûts n'a été écrite pour {0} : aucune de ses lignes n'a de catégorie de dépense du client.
+apps/bnovate/bnovate/bnovate/doctype/sales_dossier/sales_dossier.json,"Writes the two paragraphs of each proposal, fills in its highlights, and calculates its cost simulation.","Rédige les deux paragraphes de chaque proposition, remplit ses points forts et calcule sa simulation des coûts."
+apps/bnovate/bnovate/bnovate/doctype/sales_dossier/sales_dossier.json,"From the first linked quotation, else from the customer.","Celle du premier devis lié, sinon celle du client."
 apps/bnovate/bnovate/bnovate/print_format/quotation (database only),Payment Conditions,Conditions de paiement
 apps/bnovate/bnovate/bnovate/print_format/quotation (database only),Terms & Conditions,Conditions
 apps/bnovate/bnovate/bnovate/print_format/quotation (database only),Optional items and price indications,Articles optionnels et prix indicatifs
-apps/bnovate/bnovate/bnovate/print_format/sales_proposal/sales_proposal.json,Solution Components,Éléments de la solution
+apps/bnovate/bnovate/bnovate/print_format/sales_dossier/sales_dossier.json,Solution Components,Éléments de la solution
 apps/bnovate/bnovate/bnovate/doctype/bnovate_settings/bnovate_settings.json,Payment Reminder Email Template,Modèle d'e-mail du rappel de paiement
 apps/bnovate/bnovate/bnovate/custom/quotation.json,Optional items and price indications,Articles optionnels et prix indicatifs
 apps/bnovate/bnovate/bnovate/custom/quotation.json,Rebuild price indication items,Reconstruire les articles à titre indicatif
@@ -673,9 +672,9 @@ apps/bnovate/bnovate/bnovate/custom/quotation.json,Only for templates. How to us
 apps/bnovate/bnovate/bnovate/custom/quotation.json,Template Purpose,Objectif du modèle
 apps/bnovate/bnovate/bnovate/custom/quotation.json,"Only for templates. When to choose this template, in a sentence or two","Uniquement pour les modèles. Quand choisir ce modèle, en une ou deux phrases"
 apps/bnovate/bnovate/public/js/doctype_includes/quotation.js,Are these translations suitable?<br><p><b>Section Header:</b></p> <p>{0}</p> <p><b>Item Name:</b></p> <p>{1}</p> <p><b>Description:</b></p> <p>{2}</p>,Ces traductions conviennent-elles ? <br><p><b>En-tête de section :</b></p> <p>{0}</p> <p><b>Nom de l'article :</b></p> <p>{1}</p> <p><b>Description :</b></p> <p>{2}</p>
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal_quotation/sales_proposal_quotation.json,Show Cost Simulation,Afficher la simulation des coûts
-apps/bnovate/bnovate/bnovate/doctype/sales_proposal_quotation/sales_proposal_quotation.json,"When unchecked, Generate Variants does not write the cost table of this variant.","Si la case est décochée, « Générer les variantes » n'écrit pas le tableau des coûts de cette variante."
+apps/bnovate/bnovate/bnovate/doctype/sales_dossier_proposal/sales_dossier_proposal.json,Show Cost Simulation,Afficher la simulation des coûts
+apps/bnovate/bnovate/bnovate/doctype/sales_dossier_proposal/sales_dossier_proposal.json,"When unchecked, Describe Proposals does not write the cost table of this proposal.","Si la case est décochée, « Décrire les propositions » n'écrit pas le tableau des coûts de cette proposition."
 apps/bnovate/bnovate/bnovate/doctype/bnovate_settings/bnovate_settings.json,AI Product Knowledge,Connaissance des produits (IA)
 apps/bnovate/bnovate/bnovate/doctype/bnovate_settings/bnovate_settings.json,Product Knowledge,Connaissance des produits
-apps/bnovate/bnovate/bnovate/doctype/bnovate_settings/bnovate_settings.json,"Appended to the system instructions of the cover letter and the variants, which write about the products (not to the translations), and given to agents by the tool get_product_knowledge.","Ajouté aux instructions système de la lettre d'accompagnement et des variantes, qui parlent des produits (pas aux traductions), et fourni aux agents par l'outil get_product_knowledge."
+apps/bnovate/bnovate/bnovate/doctype/bnovate_settings/bnovate_settings.json,"Appended to the system instructions of the cover letter and the proposals, which write about the products (not to the translations), and given to agents by the tool get_product_knowledge.","Ajouté aux instructions système de la lettre d'accompagnement et des propositions, qui parlent des produits (pas aux traductions), et fourni aux agents par l'outil get_product_knowledge."
 apps/bnovate/bnovate/bnovate/doctype/bnovate_settings/bnovate_settings.json,AI System Instructions for Sales,Instructions système IA pour la vente
