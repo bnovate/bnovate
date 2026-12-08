@@ -13,6 +13,7 @@
   "variant_section",
   "variant_intro",
   "variant_benefits",
+  "show_cost_simulation",
   "calculate_cost_simulation",
   "cost_simulation"
  ],
@@ -89,6 +90,13 @@
    "label": "Benefits"
   },
   {
+   "default": "1",
+   "description": "When unchecked, Generate Variants does not write the cost table of this variant.",
+   "fieldname": "show_cost_simulation",
+   "fieldtype": "Check",
+   "label": "Show Cost Simulation"
+  },
+  {
    "description": "Sums the lines of the quotation by section and expense category, and has the AI write the table.",
    "fieldname": "calculate_cost_simulation",
    "fieldtype": "Button",
@@ -101,7 +109,7 @@
   }
  ],
  "istable": 1,
- "modified": "2026-12-03 13:00:00.000000",
+ "modified": "2026-12-07 17:24:09.555694",
  "modified_by": "Administrator",
  "module": "bNovate",
  "name": "Sales Proposal Quotation",

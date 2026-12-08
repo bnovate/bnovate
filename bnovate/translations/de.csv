@@ -659,10 +659,10 @@ apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.json,"Writes 
 apps/bnovate/bnovate/bnovate/doctype/sales_proposal/sales_proposal.json,"From the first linked quotation, else from the customer.","Die des ersten verknüpften Angebots, sonst die des Kunden."
 apps/bnovate/bnovate/bnovate/print_format/quotation (database only),Payment Conditions,Zahlungsbedingungen
 apps/bnovate/bnovate/bnovate/print_format/quotation (database only),Terms & Conditions,Allgemeine Geschäftsbedingungen
-apps/bnovate/bnovate/bnovate/print_format/quotation (database only),Price indication only,Preise nur zur Information
+apps/bnovate/bnovate/bnovate/print_format/quotation (database only),Optional items and price indications,Optionale Artikel und Preisangaben
 apps/bnovate/bnovate/bnovate/print_format/sales_proposal/sales_proposal.json,Solution Components,Lösungskomponenten
 apps/bnovate/bnovate/bnovate/doctype/bnovate_settings/bnovate_settings.json,Payment Reminder Email Template,E-Mail-Vorlage für Zahlungserinnerung
-apps/bnovate/bnovate/bnovate/custom/quotation.json,Price indication items,Artikel nur zur Information
+apps/bnovate/bnovate/bnovate/custom/quotation.json,Optional items and price indications,Optionale Artikel und Preisangaben
 apps/bnovate/bnovate/bnovate/custom/quotation.json,Rebuild price indication items,Informationsartikel neu aufbauen
 apps/bnovate/bnovate/bnovate/custom/quotation.json,Show Title,Titel anzeigen
 apps/bnovate/bnovate/bnovate/custom/quotation.json,Print the title of the quotation above the items table.,Druckt den Titel des Angebots über der Artikeltabelle.
@@ -671,3 +671,8 @@ apps/bnovate/bnovate/bnovate/custom/quotation.json,Only for templates. How to us
 apps/bnovate/bnovate/bnovate/custom/quotation.json,Template Purpose,Zweck der Vorlage
 apps/bnovate/bnovate/bnovate/custom/quotation.json,"Only for templates. When to choose this template, in a sentence or two","Nur für Vorlagen. Wann man diese Vorlage wählt, in ein bis zwei Sätzen"
 apps/bnovate/bnovate/public/js/doctype_includes/quotation.js,Are these translations suitable?<br><p><b>Section Header:</b></p> <p>{0}</p> <p><b>Item Name:</b></p> <p>{1}</p> <p><b>Description:</b></p> <p>{2}</p>,Sind diese Übersetzungen geeignet?<br><p><b>Abschnittsüberschrift:</b></p> <p>{0}</p> <p><b>Einzelteilname:</b></p> <p>{1}</p> <p><b>Beschreibung:</b></p> <p>{2}</p>
+apps/bnovate/bnovate/bnovate/doctype/sales_proposal_quotation/sales_proposal_quotation.json,Show Cost Simulation,Kostensimulation anzeigen
+apps/bnovate/bnovate/bnovate/doctype/sales_proposal_quotation/sales_proposal_quotation.json,"When unchecked, Generate Variants does not write the cost table of this variant.","Ist das Kästchen nicht angekreuzt, schreibt « Varianten erstellen » die Kostentabelle dieser Variante nicht."
+apps/bnovate/bnovate/bnovate/doctype/bnovate_settings/bnovate_settings.json,AI Product Knowledge,Produktwissen (KI)
+apps/bnovate/bnovate/bnovate/doctype/bnovate_settings/bnovate_settings.json,Product Knowledge,Produktwissen
+apps/bnovate/bnovate/bnovate/doctype/bnovate_settings/bnovate_settings.json,"Appended to the system instructions of the cover letter and the variants, which write about the products (not to the translations), and given to agents by the tool get_product_knowledge.","Wird den System-Anweisungen des Begleitschreibens und der Varianten hinzugefügt, die über die Produkte schreiben (nicht den Übersetzungen), und den Agenten durch das Tool get_product_knowledge geliefert."

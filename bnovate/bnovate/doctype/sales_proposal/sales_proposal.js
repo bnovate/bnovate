@@ -260,11 +260,11 @@ async function write_variants(frm) {
 	frm.refresh_field('quotations');
 	frm.refresh_field('variant_items');
 
-	// The cost simulation of every variant
+	// The cost simulation of every variant that shows one (box "Show Cost Simulation")
 	const without_costs = [];
 	const unclassified = [];
 	for (const row of frm.doc.quotations) {
-		if (!row.quotation) continue;
+		if (!row.quotation || !row.show_cost_simulation) continue;
 		const simulation = await bnovate.ai.generate_cost_simulation(row.quotation, frm.doc.language, false);
 		if (!simulation) continue;
 		unclassified.push(...(simulation.unclassified || []).map(u => Object.assign({ quotation: row.quotation }, u)));

@@ -51,7 +51,9 @@
   "column_break_ai_instructions",
   "translation_system_instructions",
   "ai_glossary_section",
-  "ai_glossary"
+  "ai_glossary",
+  "product_knowledge_section",
+  "product_knowledge"
  ],
  "fields": [
   {
@@ -317,10 +319,21 @@
    "fieldname": "ai_glossary",
    "fieldtype": "Long Text",
    "label": "Glossary"
+  },
+  {
+   "description": "Appended to the system instructions of the cover letter and the variants, which write about the products (not to the translations), and given to agents by the tool get_product_knowledge.",
+   "fieldname": "product_knowledge_section",
+   "fieldtype": "Section Break",
+   "label": "AI Product Knowledge"
+  },
+  {
+   "fieldname": "product_knowledge",
+   "fieldtype": "Long Text",
+   "label": "Product Knowledge"
   }
  ],
  "issingle": 1,
- "modified": "2026-12-03 15:00:00.000000",
+ "modified": "2026-12-07 17:46:30.809176",
  "modified_by": "Administrator",
  "module": "bNovate",
  "name": "bNovate Settings",

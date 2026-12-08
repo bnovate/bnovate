@@ -1,7 +1,7 @@
 """ AI features, running on the Google Gemini API.
 
-Configuration is in bNovate Settings: API key, model, the system instructions of each use case, and a glossary that is
-appended to all of them.
+Configuration is in bNovate Settings: API key, model, the system instructions of each use case, a glossary that is
+appended to all of them, and the product knowledge, which is appended to the use cases that write about products.
 
 Layers:
  - call_model() is the only function that knows about the Gemini API. Changing model family or provider should only
@@ -235,12 +235,21 @@ def call_model(system_instruction, content, json_output=True, temperature=None):
     return text
 
 
-def generate_json(system_instruction, output_format, payload, temperature=None):
+def get_product_knowledge():
+    """ The product knowledge of bNovate Settings: what the products are, their compatibilities, positioning and applications. """
+    return (frappe.db.get_single_value("bNovate Settings", "product_knowledge") or "").strip()
+
+
+def generate_json(system_instruction, output_format, payload, temperature=None, product_knowledge=False):
     """ Send the payload (anything JSON serializable) with the system instruction and the description of the output
     format. Return the JSON value the model answered with. See call_model() for the temperature.
+
+    The glossary is always added. The product knowledge only when asked, for the use cases that write about products: it is long,
+    and would only get in the way of a translation.
     """
     glossary = (frappe.db.get_single_value("bNovate Settings", "ai_glossary") or "").strip()
-    system_instruction = "\n\n".join(s for s in (system_instruction, glossary, output_format) if s)
+    knowledge = get_product_knowledge() if product_knowledge else ""
+    system_instruction = "\n\n".join(s for s in (system_instruction, glossary, knowledge, output_format) if s)
     text = call_model(system_instruction, json.dumps(payload, ensure_ascii=False), json_output=True, temperature=temperature)
 
     # JSON mode should return bare JSON, but be forgiving if the model wrapped it in a code fence anyway.
@@ -399,7 +408,7 @@ def generate_cover_letter(doc):
         attached_appendices=appendices,
     ))
 
-    answer = generate_json(settings.cover_letter_system_instructions, COVER_LETTER_OUTPUT_FORMAT, payload)
+    answer = generate_json(settings.cover_letter_system_instructions, COVER_LETTER_OUTPUT_FORMAT, payload, product_knowledge=True)
 
     if not isinstance(answer, dict) or not isinstance(answer.get("cover_letter"), str) or not answer["cover_letter"].strip():
         frappe.log_error(json.dumps(answer, ensure_ascii=False, indent=1), "Gemini cover letter does not match the expected format")
@@ -451,7 +460,7 @@ def generate_variants(doc):
         for v in variants
     ]))
 
-    answer = generate_json(settings.variants_system_instructions, VARIANTS_OUTPUT_FORMAT, payload)
+    answer = generate_json(settings.variants_system_instructions, VARIANTS_OUTPUT_FORMAT, payload, product_knowledge=True)
 
     answered = {}
     if isinstance(answer, dict) and isinstance(answer.get("variants"), list):

@@ -11,10 +11,17 @@ and instructions (field "Template Instructions": how to adapt it when it is used
 `GET /api/resource/Quotation/<name>`.
 
     GET /api/method/bnovate.bnovate.utils.tools.list_templates?doctype=Quotation&tag=Template&query=repair
+
+get_product_knowledge: the text that tells what the products are, what goes with what, and when to recommend them (bNovate Settings, "Product Knowledge").
+The cover letter and the variants of a Sales Proposal are written with the same text.
+
+    GET /api/method/bnovate.bnovate.utils.tools.get_product_knowledge
 """
 
 import frappe
 from frappe import _
+
+from bnovate.bnovate.utils import ai
 
 # The doctypes that have templates, with the field that holds the purpose of the template (if any).
 TEMPLATE_DOCTYPES = {
@@ -54,3 +61,16 @@ def list_templates(doctype="Quotation", tag="Template", query=None, start=0, lim
     for template in templates:
         template.tags = [tag for tag in (template.tags or "").split(",") if tag]
     return templates
+
+
+@frappe.whitelist()
+def get_product_knowledge():
+    """ What bNovate sells: for each product what it is, what it includes and works with (cartridges, add-ons, services), who it is for, and the rules about what
+    can be sold together (for example which cartridges fit which instrument, and what an instrument is always sold with).
+
+    Read it before choosing products for a customer or checking a quotation. The rules are firm. The positioning is guidance: put it in your own words.
+    Item codes (in brackets) are the codes of the ERP: prices are not in this text, they come from the quotation or the item.
+
+    Returns the text, in plain text with headings.
+    """
+    return ai.get_product_knowledge()
