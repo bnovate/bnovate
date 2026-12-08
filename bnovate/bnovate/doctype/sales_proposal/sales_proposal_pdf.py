@@ -10,17 +10,20 @@
 # - The big title of the cover is the title of the proposal, shrunk and wrapped to fit.
 # - Fonts and images are embedded in the HTML as data URIs: Frappe's PDF generation does not allow local files.
 #
-# Called from sales_proposal.js through download_sales_proposal_pdf().
+# Called from sales_proposal.js through download_sales_proposal_pdf() (always makes a new PDF) and create_email_pdf() (reuses the PDF
+# of the email if nothing changed since, see get_pdf_signature()).
 
 import base64
+import hashlib
 import io
+import json
+import os
 from functools import lru_cache
 
 import frappe
 import pdfkit
 from frappe import _
 from frappe.utils import formatdate, strip_html
-from frappe.utils.file_manager import get_content_hash
 from frappe.utils.pdf import get_file_data_from_writer
 from frappe.www.printview import get_print_format_doc
 from PIL import ImageFont
@@ -218,22 +221,62 @@ def download_sales_proposal_pdf(name):
     frappe.local.response.type = "pdf"
 
 
+@lru_cache(maxsize=None)
+def _code_version():
+    """ Hash of the code and template that make the PDF: a change invalidates the PDFs made before. """
+    h = hashlib.sha1()
+    for path in (os.path.splitext(__file__)[0] + ".py", frappe.get_app_path("bnovate", "bnovate", "doctype", "sales_proposal", "bn_sales_proposal_cover.html")):
+        with open(path, "rb") as f:
+            h.update(f.read())
+    return h.hexdigest()
+
+
+def get_pdf_signature(doc):
+    """ Fingerprint of everything the PDF of a Sales Proposal is made from: the proposal (which includes its cover letter, variants and the tables of
+    quotations and appendices), the quotations, the appendix files, the two print formats and the code. When it is the same, the PDF would be the same.
+
+    Cheaper and more reliable than comparing PDFs: the bytes of two PDFs of the same content are never equal (they embed dates).
+    Not covered: changes to Items (image, descriptions) and to the letterhead, which do not change the quotations. Download makes a fresh PDF
+    for those cases.
+    """
+    quotations = [row.quotation for row in doc.quotations if row.quotation]
+    urls = [row.file for row in doc.appendices if row.file]
+    inputs = [
+        doc.name, doc.modified, doc.language or frappe.local.lang, _code_version(),
+        frappe.get_all("Quotation", filters={"name": ["in", quotations]}, fields=["name", "modified"], order_by="name", as_list=True) if quotations else [],
+        frappe.get_all("File", filters={"file_url": ["in", urls]}, fields=["file_url", "content_hash", "modified"], order_by="file_url", as_list=True) if urls else [],
+        frappe.get_all("Print Format", filters={"name": ["in", [LETTER_PRINT_FORMAT, QUOTATION_PRINT_FORMAT]]}, fields=["name", "modified"], order_by="name", as_list=True),
+    ]
+    return hashlib.sha1(json.dumps(inputs, default=str).encode("utf-8")).hexdigest()
+
+
 @frappe.whitelist()
 def create_email_pdf(name):
-    """ Make the PDF of a Sales Proposal for the email dialog, and attach it to the proposal (a record of what was sent).
+    """ PDF of a Sales Proposal for the email dialog, attached to the proposal.
 
-    Return the file as the email dialog expects it (name, file_name, file_url, file_size, is_private).
+    If nothing changed since the last one (see get_pdf_signature()), that one is returned: no new PDF, no new attachment. Otherwise a new one is
+    made and replaces it, so the proposal has at most one such PDF. The one that was sent stays with the email (Frappe attaches a copy to the
+    Communication, and only removes a file from the disk when no other record uses it).
+
+    Return the file as the email dialog expects it (name, file_name, file_url, file_size, is_private), plus the signature and `replaced`, the name of
+    the file that was removed, for the form.
     """
+    doc = frappe.get_doc("Sales Proposal", name)
+    doc.check_permission("read")
+
+    signature = get_pdf_signature(doc)
+
+    previous = frappe.get_doc("File", doc.pdf_file) if doc.pdf_file and frappe.db.exists("File", doc.pdf_file) else None
+    if previous and doc.pdf_signature == signature and previous.exists_on_disk():
+        return {"name": previous.name, "file_name": previous.file_name, "file_url": previous.file_url, "file_size": previous.file_size,
+                "is_private": 1, "signature": signature}
+
     pdf = get_sales_proposal_pdf(name)
 
-    # Frappe refuses to attach the same file twice to a document, and the PDF of an unchanged proposal is the same file:
-    # send the one that is already attached.
-    duplicate = frappe.db.get_value("File", {
-        "attached_to_doctype": "Sales Proposal", "attached_to_name": name, "is_private": 1, "content_hash": get_content_hash(pdf),
-    }, ["name", "file_name", "file_url"], as_dict=True)
-    if duplicate:
-        return {"name": duplicate.name, "file_name": duplicate.file_name, "file_url": duplicate.file_url, "file_size": len(pdf),
-                "is_private": 1}
+    replaced = None
+    if previous:
+        replaced = previous.name
+        frappe.delete_doc("File", previous.name, ignore_permissions=True)
 
     file = frappe.get_doc({
         "doctype": "File",
@@ -249,5 +292,8 @@ def create_email_pdf(name):
         file.insert(ignore_permissions=True)
     finally:
         frappe.conf.max_file_size = previous_limit
+
+    # update_modified=False: the signature includes the date of the proposal
+    frappe.db.set_value("Sales Proposal", name, {"pdf_file": file.name, "pdf_signature": signature}, update_modified=False)
     return {"name": file.name, "file_name": file.file_name, "file_url": file.file_url, "file_size": len(pdf),
-            "is_private": 1}
+            "is_private": 1, "signature": signature, "replaced": replaced}

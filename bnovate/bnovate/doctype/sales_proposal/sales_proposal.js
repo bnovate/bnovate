@@ -361,8 +361,12 @@ async function custom_mail_dialog(frm) {
 		stop_progress();
 	}
 
-	// The file was attached on the server: tell the form, otherwise the email dialog and the sidebar don't list it before a reload.
+	// The file was attached (and the previous one removed) on the server: tell the form, otherwise the email dialog and the sidebar
+	// are wrong before a reload. Not set_value: it would make the form dirty, and saving it would write old values back.
+	if (file.replaced) frm.attachments.remove_fileid(file.replaced);
 	frm.attachments.update_attachment(file);
+	frm.doc.pdf_file = file.name;
+	frm.doc.pdf_signature = file.signature;
 
 	if (file.file_size > 10 * 1024 * 1024) {
 		frappe.show_alert({
