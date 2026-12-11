@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# Copyright (c) 2023, libracore and contributors
+# Copyright (c) 2023-2026, libracore and contributors
 # For license information, please see license.txt
 
 from __future__ import unicode_literals
@@ -34,9 +34,9 @@ def find_serial_no(serial_no, throw=True, key=None):
 		slot.serial_no AS serial_no
 	FROM `tabStorage Location` loc
 	JOIN `tabStorage Slot` slot ON slot.parent = loc.name
-	WHERE slot.serial_no = "{serial_no}"
-	""".format(serial_no=serial_no.strip())
-	result = frappe.db.sql(sql, as_dict=True)
+	WHERE slot.serial_no = %(serial_no)s
+	"""
+	result = frappe.db.sql(sql, {'serial_no': serial_no.strip()}, as_dict=True)
 	if result:
 		if key and result[0].secret_key != key:
 			frappe.throw("Key does not match.")

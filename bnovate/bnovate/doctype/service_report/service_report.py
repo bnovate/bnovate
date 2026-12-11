@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# Copyright (c) 2023-2025, libracore and contributors
+# Copyright (c) 2023-2026, libracore and contributors
 # For license information, please see license.txt
 
 from __future__ import unicode_literals
@@ -91,8 +91,8 @@ def find_so(service_report_docname):
             DISTINCT(soi.parent) as sales_order, 
             soi.docstatus as docstatus 
         FROM `tabSales Order Item` soi 
-        WHERE soi.service_report = '{0}'
-        """.format(service_report_docname))
+        WHERE soi.service_report = %(name)s
+        """, {'name': service_report_docname})
 
     return so_match
 
@@ -105,8 +105,8 @@ def get_billing_status(service_report_docname):
             DISTINCT(soi.parent) as sales_order, 
             soi.docstatus as docstatus 
         FROM `tabSales Order Item` soi 
-        WHERE soi.service_report = '{0}'
-        """.format(service_report_docname))
+        WHERE soi.service_report = %(name)s
+        """, {'name': service_report_docname})
 
     # Format: [ ['SO-XYZ', 0] ] , there can be several rows if SO were cancelled etc.
 
@@ -281,8 +281,8 @@ def get_stock_levels(warehouse):
             item_code,
             actual_qty
         FROM `tabBin`
-        WHERE warehouse = "{warehouse}"
-    """.format(warehouse=warehouse), as_dict=True)
+        WHERE warehouse = %(warehouse)s
+    """, {'warehouse': warehouse}, as_dict=True)
 
     return { row.item_code: row.actual_qty for row in data}
 
@@ -290,18 +290,23 @@ def get_stock_levels(warehouse):
 def item_query(doctype, txt, searchfield, start, page_len, filters):
     warehouse = filters.get("warehouse")
     return frappe.db.sql("""
-        SELECT
-            it.item_code,
-            CONCAT(ROUND(bin.actual_qty, 0), " ", bin.stock_uom, " in stock"),
-            if(length(it.item_name) > 40, concat(substr(it.item_name, 1, 40), "..."), it.item_name) as item_name,
-            if(length(it.description) > 40, concat(substr(it.description, 1, 40), "..."), it.description) as decription
-        FROM `tabBin` bin
-        JOIN `tabItem` it on it.item_code = bin.item_code
-        WHERE bin.warehouse = "{warehouse}"
-            AND bin.actual_qty > 0
-            AND (it.item_code LIKE "%{txt}%" or it.item_name LIKE "%{txt}%")
-            {match_conditions}
-    """.format(txt=txt, warehouse=warehouse, match_conditions=get_match_cond(doctype)))
+			SELECT
+				it.item_code,
+				CONCAT(ROUND(bin.actual_qty, 0), " ", bin.stock_uom, " in stock"),
+				if(length(it.item_name) > 40, concat(substr(it.item_name, 1, 40), "..."), it.item_name) as item_name,
+				if(length(it.description) > 40, concat(substr(it.description, 1, 40), "..."), it.description) as decription
+			FROM `tabBin` bin
+			JOIN `tabItem` it on it.item_code = bin.item_code
+			WHERE bin.warehouse = %(warehouse)s
+				AND bin.actual_qty > 0
+				AND (it.item_code LIKE  or it.item_name LIKE "%{txt}%")
+				{match_conditions}
+		""".format(match_conditions=get_match_cond(doctype)), 
+		{
+			'txt': "%{0}%".format(txt), 
+			'warehouse': warehouse
+		}
+    )
 
 
 def update_status_from_sales_order(sales_order, method=None):

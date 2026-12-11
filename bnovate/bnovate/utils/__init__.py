@@ -79,9 +79,17 @@ def upload_file():
 
     return doc
 
-@frappe.whitelist()
+@frappe.whitelist(methods=["POST"])
 def get_contact_display(contact_docname):
+    if not frappe.db.exists("Contact", contact_docname):
+        return "John Smith"
     contact_doc = frappe.get_doc("Contact", contact_docname)
+    # included in web site - user might not have access to contact
+    # risk assessment: technically, a user (valid login) can get the name  
+    # of any other user by guessing the contact record name - but nothing more 
+    # - acceptable
+    #if not contact_doc.has_permission("read"):
+    #    frappe.throw( _("Not permitted"), frappe.PermissionError)
     return ' '.join([n.strip() for n in [contact_doc.first_name, contact_doc.last_name] if n]).strip()
 
 def validate_eu_eori(eori_number):

@@ -1056,6 +1056,10 @@ def _update_tracking_undelivered(task_id=None):
 
 @frappe.whitelist()
 def parcel_query(doctype, txt, searchfield, start, page_len, filters):
+    meta = frappe.get_meta(doctype)
+    fieldnames = [f.fieldname for f in meta.fields]
+    if searchfield not in fieldnames:
+        searchfield = "parcel_template_name"
     return frappe.db.sql("""
         SELECT 
             parcel_template_name, 
@@ -1126,20 +1130,27 @@ def fill_address_data(address_type, address_name,  company=None, customer=None, 
     
     """
 
+        
     if address_type not in ('pickup', 'delivery', 'bill'):
         raise ValueError("address_type must be one of ('pickup', 'delivery', 'bill')")
 
     if company:
         business_type = "Company"
         business_doc = frappe.get_doc("Company", company)
+        if not business_doc.has_permission("read"):
+            frappe.throw( _("Not permitted"), frappe.PermissionError)
         business_doc.company_name = business_doc.name
     elif customer:
         business_type = "Customer"
         business_doc = frappe.get_doc("Customer", customer)
+        if not business_doc.has_permission("read"):
+            frappe.throw( _("Not permitted"), frappe.PermissionError)
         business_doc.company_name = business_doc.customer_name
     elif supplier:
         business_type = "Supplier"
         business_doc = frappe.get_doc("Supplier", supplier)
+        if not business_doc.has_permission("read"):
+            frappe.throw( _("Not permitted"), frappe.PermissionError)
         business_doc.company_name = business_doc.supplier_name
     else:
         raise ValueError("Please specify one of: company, customer, supplier")
