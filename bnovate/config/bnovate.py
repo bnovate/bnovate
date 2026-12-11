@@ -267,6 +267,12 @@ def get_data():
                     "is_query_report": True
                 }, {
                     "type": "report",
+                    "name": "Revenue Analytics",
+                    "label": _("Revenue Analytics"),
+                    "doctype": "Sales Invoice",
+                    "is_query_report": True
+                }, {
+                    "type": "report",
                     "name": "Item-wise Purchase Register (bN)",
                     "label": _("Item-wise Purchase Register (bN)"),
                     "doctype": "GL Entry",
